@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marriage Biodata Maker — Free Rishta Biodata, No Watermark, No Sign-Up</title>
+<meta name="description" content="Create a beautiful marriage (rishta) biodata for your son or daughter in minutes. Five colourful templates, English and Urdu labels, photo, partner expectations. 100% free, no watermark, no sign-up — your data never leaves your device.">
+<meta property="og:title" content="Marriage Biodata Maker — Free, No Watermark">
+<meta property="og:description" content="Make a printable marriage biodata in minutes. Your data stays on your device. Free forever.">
+<meta property="og:type" content="website">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="ads-config.js"></script>
+<style>
+  :root{--ink:#1f2937;--muted:#6b7280;--brand:#7c2d12;--brand2:#b45309;--bg:#faf6f0;--card:#ffffff;--line:#e7ddd0}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  header.site{background:linear-gradient(135deg,#7c2d12,#b45309);color:#fff;padding:26px 0 20px}
+  header.site h1{margin:0 0 6px;font-size:1.9rem;font-family:Georgia,'Times New Roman',serif}
+  header.site p{margin:0;opacity:.92;max-width:720px}
+  .badges{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:2px 10px;border-radius:999px;font-size:.8rem}
+  main{padding:22px 0 8px}
+  .ad-slot{display:none;margin:14px auto;max-width:970px;min-height:90px;border:1px dashed #cbb;background:#fffdf7;color:#a08c5b;align-items:center;justify-content:center;font-size:.85rem;border-radius:8px}
+  .ad-slot.on{display:flex}
+  section.content{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:22px 0}
+  section.content h2{margin-top:0;font-family:Georgia,serif;color:var(--brand)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .steps div{background:#fdf9f2;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .steps b{color:var(--brand2)}
+  details{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:#fffdf8}
+  summary{cursor:pointer;font-weight:600}
+  footer.site{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 30px;color:var(--muted);font-size:.9rem}
+  footer.site a{color:var(--brand2);text-decoration:none;margin-right:14px}
+  .fineprint{font-size:.82rem;color:var(--muted)}
+</style>
+<style id="bdmCss">
+/*BDM-CSS-BEGIN*/
+.bdm-root{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1f2937}
+.bdm-root *{box-sizing:border-box}
+.bdm-layout{display:grid;grid-template-columns:430px 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.bdm-layout{grid-template-columns:1fr}}
+.bdm-panel{background:#fff;border:1px solid #e5e0d5;border-radius:12px;padding:16px}
+.bdm-panel h3{margin:0 0 4px;font-size:1rem;color:#7c2d12;border-bottom:2px solid #f0e6d6;padding-bottom:6px}
+.bdm-panel .bdm-sec{margin-bottom:18px}
+.bdm-hint{font-size:.78rem;color:#6b7280;margin:2px 0 8px}
+.bdm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bdm-grid .full{grid-column:1/-1}
+.bdm-field label{display:block;font-size:.8rem;font-weight:600;color:#4b5563;margin-bottom:3px}
+.bdm-field input,.bdm-field select,.bdm-field textarea{width:100%;padding:8px 9px;border:1px solid #d6cfc0;border-radius:7px;font-size:.92rem;font-family:inherit;background:#fff}
+.bdm-field textarea{resize:vertical;min-height:52px}
+.bdm-field input:focus,.bdm-field select:focus,.bdm-field textarea:focus{outline:2px solid #b4530955;border-color:#b45309}
+.bdm-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.bdm-btn{border:1px solid #b45309;background:#b45309;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600}
+.bdm-btn.sec{background:#fff;color:#7c2d12}
+.bdm-btn.ghost{background:#fff;color:#4b5563;border-color:#d6cfc0}
+.bdm-btn:hover{filter:brightness(1.07)}
+.bdm-seg{display:inline-flex;border:1px solid #d6cfc0;border-radius:8px;overflow:hidden}
+.bdm-seg button{border:0;background:#fff;padding:8px 12px;cursor:pointer;font-size:.88rem;font-weight:600;color:#4b5563}
+.bdm-seg button.on{background:#7c2d12;color:#fff}
+.bdm-tplbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.bdm-tplcard{position:relative;text-align:left;border:2px solid #d6cfc0;background:#fff;border-radius:12px;padding:10px 12px 12px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:6px}
+.bdm-tplcard-banner{display:block;height:30px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
+.bdm-tplcard:hover{border-color:#b45309;filter:brightness(1.02)}
+.bdm-tplcard.on{border-color:#b45309;background:#fffaf0;box-shadow:0 0 0 2px #b4530955}
+.bdm-tplcard-name{font-size:.95rem;font-weight:700;color:#374151}
+.bdm-tplcard-desc{font-size:.78rem;color:#6b7280;line-height:1.35}
+.bdm-chips{display:flex;gap:5px}
+.bdm-chips i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:block}
+.bdm-tplcard-check{display:none;position:absolute;top:8px;right:8px;background:#b45309;color:#fff;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px}
+.bdm-tplcard.on .bdm-tplcard-check{display:block}
+.bdm-status{font-size:.85rem;color:#065f46;min-height:1.2em;margin-top:8px}
+.bdm-status.err{color:#b91c1c}
+.bdm-check{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;color:#4b5563;margin:4px 0 8px}
+.bdm-photo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bdm-thumb{width:54px;height:68px;object-fit:cover;border:1px solid #d6cfc0;border-radius:6px;display:none}
+.bdm-photo-ok{display:none;background:#dcfce7;color:#166534;border:1px solid #86efac;font-size:.8rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.bdm-photo-name{font-size:.8rem;color:#6b7280;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bdm-photo-adj{margin-top:10px;border-top:1px dashed #e7ddd0;padding-top:10px}
+.bdm-adj-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.bdm-adj-row label{flex:0 0 118px;font-size:.82rem;font-weight:600;color:#4b5563}
+.bdm-adj-row input[type=range]{flex:1 1 auto;accent-color:#b45309}
+.bdm-adj-row span{flex:0 0 44px;font-size:.82rem;color:#374151;text-align:right}
+.bdm-preview-wrap{position:sticky;top:12px;container-type:inline-size}
+@media(max-width:900px){.bdm-preview-wrap{position:static}}
+/* ===== The A4 sheet ===== */
+.bdm-sheet{width:100%;min-height:141.43cqw;background:#fff;margin:0 auto;padding:30px 34px;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.14);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.bdm-sheet .bdm-head{display:flex;align-items:flex-start;gap:18px;margin:-30px -34px 16px;padding:24px 34px 20px;position:relative}
+.bdm-sheet .bdm-head-main{flex:1 1 auto;min-width:0;text-align:center}
+.bdm-sheet .bdm-bismillah{font-size:1.5rem;line-height:1.4;display:none}
+.bdm-sheet .bdm-title{font-size:1.45rem;letter-spacing:3px;font-weight:700;margin:2px 0}
+.bdm-sheet .bdm-for{font-size:.9rem;letter-spacing:1px;text-transform:uppercase;opacity:.75}
+.bdm-sheet .bdm-name{font-size:1.7rem;font-weight:700;margin:8px 0 2px;line-height:1.2}
+.bdm-sheet .bdm-photo-frame{position:relative;flex:0 0 auto;width:112px;aspect-ratio:7/9;overflow:hidden;background:#eef1f4}
+.bdm-sheet .bdm-photo{position:absolute;display:block;object-fit:cover;object-position:50% 50%}
+@media(max-width:560px){.bdm-sheet .bdm-head{flex-direction:column;align-items:center;gap:10px}.bdm-sheet .bdm-photo-frame{order:-1}}
+.bdm-sheet .bdm-secT{font-size:1.02rem;font-weight:700;margin:14px 0 6px;padding:4px 10px}
+.bdm-sheet table{width:100%;border-collapse:collapse}
+.bdm-sheet td{padding:3.5px 6px;vertical-align:top;font-size:.92rem}
+.bdm-sheet td.k{width:36%;font-weight:600}
+.bdm-sheet td.k.ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;text-align:right;direction:rtl;font-weight:400;font-size:.95rem;line-height:1.9}
+.bdm-sheet .bdm-empty-note{text-align:center;color:#9ca3af;padding:60px 20px;font-size:1rem}
+.bdm-sheet .bdm-about-label{font-weight:700;font-size:.92rem;margin:8px 0 2px}
+.bdm-sheet .bdm-about-label.ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;text-align:right;direction:rtl;font-weight:400;line-height:1.9}
+.bdm-sheet .bdm-about-text{margin:0 0 4px;font-size:.92rem;line-height:1.6;padding:0 6px}
+/* Royal Gold — deep maroon & antique gold, festive classic */
+.bdm-sheet.tpl-royal{background:#fdf3d8;border:3px double #7f1d2d;font-family:Georgia,'Times New Roman',serif;color:#43302a;box-shadow:inset 0 0 0 6px #fdf3d8,inset 0 0 0 8px #d4a017,0 4px 24px rgba(0,0,0,.14)}
+.bdm-sheet.tpl-royal .bdm-head{background:linear-gradient(135deg,#7f1d2d,#a31621);border-bottom:3px solid #d4a017}
+.bdm-sheet.tpl-royal .bdm-title{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-royal .bdm-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-royal .bdm-for{color:#ffe9a8;opacity:1}
+.bdm-sheet.tpl-royal .bdm-secT{background:linear-gradient(90deg,#7f1d2d,#a31621);color:#fff;border-radius:4px;box-shadow:inset 0 -2px 0 #d4a017}
+.bdm-sheet.tpl-royal .bdm-photo-frame{border:3px solid #d4a017;background:#fff;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.bdm-sheet.tpl-royal td.k{color:#7f1d2d}
+.bdm-sheet.tpl-royal .bdm-about-label{color:#7f1d2d}
+.bdm-sheet.tpl-royal tr:nth-child(even) td{background:rgba(127,29,45,.05)}
+/* Islamic Green — vivid emerald & gold */
+.bdm-sheet.tpl-green{background:#e8f8ee;border:2px solid #046a38;color:#123524;box-shadow:inset 0 0 0 5px #e8f8ee,inset 0 0 0 7px #d4a017,0 4px 24px rgba(0,0,0,.14)}
+.bdm-sheet.tpl-green .bdm-band{height:12px;margin:-30px -34px 0;background:repeating-linear-gradient(45deg,#046a38 0 12px,#d4a017 12px 14px,#046a38 14px 26px)}
+.bdm-sheet.tpl-green .bdm-head{background:linear-gradient(135deg,#046a38,#0aa655);border-bottom:3px solid #d4a017;margin-top:0}
+.bdm-sheet.tpl-green .bdm-bismillah{display:block;color:#ffe9a8;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-green .bdm-title{color:#fff;font-family:Georgia,serif;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-green .bdm-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-green .bdm-for{color:#ffe9a8;opacity:1}
+.bdm-sheet.tpl-green .bdm-secT{background:linear-gradient(90deg,#046a38,#0aa655);color:#fff;border-radius:4px}
+.bdm-sheet.tpl-green .bdm-photo-frame{border:3px solid #d4a017;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.bdm-sheet.tpl-green td.k{color:#046a38}
+.bdm-sheet.tpl-green .bdm-about-label{color:#046a38}
+.bdm-sheet.tpl-green tr:nth-child(even) td{background:rgba(4,106,56,.05)}
+/* Rose Pink — vivid berry & magenta */
+.bdm-sheet.tpl-rose{background:#fdeef4;border:2px solid #c2185b;font-family:Georgia,'Times New Roman',serif;color:#4a1030;box-shadow:inset 0 0 0 5px #fdeef4,inset 0 0 0 7px #e91e63,0 4px 24px rgba(0,0,0,.14)}
+.bdm-sheet.tpl-rose .bdm-head{background:linear-gradient(135deg,#c2185b,#e91e63);border-bottom:3px solid #f8bbd0}
+.bdm-sheet.tpl-rose .bdm-title{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-rose .bdm-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-rose .bdm-for{color:#ffd7e8;opacity:1}
+.bdm-sheet.tpl-rose .bdm-secT{background:linear-gradient(90deg,#c2185b,#e91e63);color:#fff;border-radius:4px}
+.bdm-sheet.tpl-rose .bdm-photo-frame{border:3px solid #fff;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(194,24,91,.4)}
+.bdm-sheet.tpl-rose td.k{color:#c2185b}
+.bdm-sheet.tpl-rose .bdm-about-label{color:#c2185b}
+.bdm-sheet.tpl-rose tr:nth-child(even) td{background:rgba(194,24,91,.05)}
+/* Ocean Blue — deep sea blue & vivid teal */
+.bdm-sheet.tpl-ocean{background:#e3f4fb;border:2px solid #01579b;color:#0b3049;box-shadow:inset 0 0 0 5px #e3f4fb,inset 0 0 0 7px #00acc1,0 4px 24px rgba(0,0,0,.14)}
+.bdm-sheet.tpl-ocean .bdm-head{background:linear-gradient(135deg,#01579b,#00acc1);border-bottom:3px solid #4dd0e1}
+.bdm-sheet.tpl-ocean .bdm-title{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-ocean .bdm-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-ocean .bdm-for{color:#c9f2ff;opacity:1}
+.bdm-sheet.tpl-ocean .bdm-secT{background:linear-gradient(90deg,#01579b,#00acc1);color:#fff;border-radius:4px}
+.bdm-sheet.tpl-ocean .bdm-photo-frame{border:3px solid #fff;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(1,87,155,.4)}
+.bdm-sheet.tpl-ocean td.k{color:#01579b}
+.bdm-sheet.tpl-ocean .bdm-about-label{color:#01579b}
+.bdm-sheet.tpl-ocean tr:nth-child(even) td{background:rgba(1,87,155,.05)}
+/* Royal Purple — rich regal violet */
+.bdm-sheet.tpl-purple{background:#f1eafd;border:2px solid #5e35b1;color:#2e1065;box-shadow:inset 0 0 0 5px #f1eafd,inset 0 0 0 7px #9575cd,0 4px 24px rgba(0,0,0,.14)}
+.bdm-sheet.tpl-purple .bdm-head{background:linear-gradient(135deg,#5e35b1,#9575cd);border-bottom:3px solid #d1c4e9}
+.bdm-sheet.tpl-purple .bdm-title{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-purple .bdm-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-purple .bdm-for{color:#e6dcff;opacity:1}
+.bdm-sheet.tpl-purple .bdm-secT{background:linear-gradient(90deg,#5e35b1,#7e57c2);color:#fff;border-radius:4px}
+.bdm-sheet.tpl-purple .bdm-photo-frame{border:3px solid #fff;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(94,53,177,.4)}
+.bdm-sheet.tpl-purple td.k{color:#5e35b1}
+.bdm-sheet.tpl-purple .bdm-about-label{color:#5e35b1}
+.bdm-sheet.tpl-purple tr:nth-child(even) td{background:rgba(94,53,177,.05)}
+/*BDM-CSS-END*/
+</style>
+<style>
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  body *{visibility:hidden}
+  .bdm-sheet,.bdm-sheet *{visibility:visible}
+  .bdm-sheet{position:absolute;top:0;left:0;width:210mm;min-height:297mm;height:auto;box-shadow:none;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <h1>Marriage Biodata Maker</h1>
+    <p>Create a beautiful rishta biodata for your son or daughter in minutes — fill the form, watch it appear, download or print. Made for Pakistani &amp; Indian families.</p>
+    <div class="badges"><span>100% Free</span><span>No Watermark</span><span>No Sign-Up</span><span>Data Never Leaves Your Device</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="ad-slot" data-ad-slot="top">Advertisement</div>
+
+<!--BDM-HTML-BEGIN-->
+<div class="bdm-root" id="bdmRoot">
+  <div class="bdm-toolbar">
+    <div class="bdm-seg" role="group" aria-label="Preview language">
+      <button type="button" id="bdmLangEn" class="on">English labels</button>
+      <button type="button" id="bdmLangUr">اردو labels</button>
+    </div>
+    <button type="button" class="bdm-btn sec" id="bdmSample">Fill sample data</button>
+    <button type="button" class="bdm-btn ghost" id="bdmClear">Clear all</button>
+    <button type="button" class="bdm-btn" id="bdmPng">⬇ Download PNG</button>
+    <button type="button" class="bdm-btn sec" id="bdmPrint">🖨 Print / Save PDF</button>
+  </div>
+  <div class="bdm-tplbar" id="bdmTplBar" role="group" aria-label="Choose a biodata template"></div>
+  <div class="bdm-layout">
+    <form class="bdm-panel" id="bdmForm" autocomplete="off">
+      <div class="bdm-sec">
+        <h3>1 · Personal Details</h3>
+        <div class="bdm-grid">
+          <div class="bdm-field full"><label>Full name *</label><input data-key="name" type="text" placeholder="e.g. Muhammad Ahmed Khan"></div>
+          <div class="bdm-field"><label>Biodata for</label><select data-key="gender"><option value="">— Select —</option><option>Son</option><option>Daughter</option></select></div>
+          <div class="bdm-field"><label>Date of birth</label><input data-key="dob" type="date"></div>
+          <div class="bdm-field"><label>Height</label><input data-key="height" type="text" placeholder="e.g. 5 ft 8 in"></div>
+          <div class="bdm-field"><label>Weight</label><input data-key="weight" type="text" placeholder="e.g. 65 kg"></div>
+          <div class="bdm-field"><label>Marital status</label><select data-key="maritalStatus"><option value="">— Select —</option><option>Never Married</option><option>Divorced</option><option>Widowed</option></select></div>
+          <div class="bdm-field"><label>Blood group</label><select data-key="bloodGroup"><option value="">— Select —</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+          <div class="bdm-field"><label>Complexion (optional)</label><input data-key="complexion" type="text" placeholder="e.g. Fair / Wheatish"></div>
+          <div class="bdm-field full"><label>Disability / health note (optional)</label><input data-key="healthNote" type="text" placeholder="Leave empty if none"></div>
+        </div>
+      </div>
+      <div class="bdm-sec">
+        <h3>2 · Religion &amp; Background</h3>
+        <div class="bdm-grid">
+          <div class="bdm-field"><label>Religion</label><input data-key="religion" type="text" value="Islam"></div>
+          <div class="bdm-field"><label>Sect (optional)</label><input data-key="sect" type="text" placeholder="e.g. Sunni / Shia"></div>
+          <div class="bdm-field"><label>Caste / Biradari (optional)</label><input data-key="caste" type="text"></div>
+          <div class="bdm-field"><label>Mother tongue</label><input data-key="motherTongue" type="text" placeholder="e.g. Urdu / Punjabi"></div>
+          <div class="bdm-field full"><label>Languages known</label><input data-key="languages" type="text" placeholder="e.g. Urdu, English, Punjabi"></div>
+        </div>
+      </div>
+      <div class="bdm-sec">
+        <h3>3 · Education &amp; Work</h3>
+        <div class="bdm-grid">
+          <div class="bdm-field"><label>Qualification</label><input data-key="qualification" type="text" placeholder="e.g. B.Com / MBBS / Matric"></div>
+          <div class="bdm-field"><label>Institute (optional)</label><input data-key="institute" type="text"></div>
+          <div class="bdm-field"><label>Occupation / Job title</label><input data-key="occupation" type="text" placeholder="e.g. Bank Officer"></div>
+          <div class="bdm-field"><label>Employer / Business (optional)</label><input data-key="employer" type="text"></div>
+          <div class="bdm-field full"><label>Monthly income (optional — leave empty to hide)</label><input data-key="income" type="text" placeholder="e.g. Rs. 150,000"></div>
+        </div>
+      </div>
+      <div class="bdm-sec">
+        <h3>4 · Family Details</h3>
+        <div class="bdm-grid">
+          <div class="bdm-field"><label>Father's name</label><input data-key="fatherName" type="text"></div>
+          <div class="bdm-field"><label>Father's occupation</label><input data-key="fatherOcc" type="text"></div>
+          <div class="bdm-field"><label>Mother's name</label><input data-key="motherName" type="text"></div>
+          <div class="bdm-field"><label>Mother's occupation</label><input data-key="motherOcc" type="text" placeholder="e.g. Housewife / Teacher"></div>
+          <div class="bdm-field full"><label>Brothers &amp; sisters</label><input data-key="siblings" type="text" placeholder="e.g. 2 brothers (1 married), 1 sister"></div>
+          <div class="bdm-field"><label>Family type</label><select data-key="familyType"><option value="">— Select —</option><option>Joint</option><option>Nuclear</option></select></div>
+          <div class="bdm-field"><label>Family status (optional)</label><select data-key="familyStatus"><option value="">— Select —</option><option>Middle Class</option><option>Upper Middle Class</option><option>Upper Class</option></select></div>
+        </div>
+      </div>
+      <div class="bdm-sec">
+        <h3>5 · Horoscope (optional — for Hindu families)</h3>
+        <label class="bdm-check"><input type="checkbox" id="bdmHoroToggle"> Show horoscope fields</label>
+        <div class="bdm-grid" id="bdmHoroFields" style="display:none">
+          <div class="bdm-field"><label>Rashi</label><input data-key="rashi" type="text"></div>
+          <div class="bdm-field"><label>Nakshatra</label><input data-key="nakshatra" type="text"></div>
+          <div class="bdm-field"><label>Gotra</label><input data-key="gotra" type="text"></div>
+          <div class="bdm-field"><label>Manglik status</label><select data-key="manglik"><option value="">— Select —</option><option>Non-Manglik</option><option>Manglik</option><option>Partial (Anshik) Manglik</option></select></div>
+          <div class="bdm-field"><label>Birth place</label><input data-key="birthPlace" type="text"></div>
+          <div class="bdm-field"><label>Birth time</label><input data-key="birthTime" type="text" placeholder="e.g. 10:30 AM"></div>
+        </div>
+      </div>
+      <div class="bdm-sec">
+        <h3>6 · Contact &amp; Address</h3>
+        <p class="bdm-hint">Privacy tip: many families share only the city first and exchange full address/phone later.</p>
+        <div class="bdm-grid">
+          <div class="bdm-field"><label>City</label><input data-key="city" type="text" placeholder="e.g. Lahore"></div>
+          <div class="bdm-field"><label>Area</label><input data-key="area" type="text" placeholder="e.g. Gulberg"></div>
+          <div class="bdm-field"><label>Phone / WhatsApp</label><input data-key="phone" type="text" placeholder="03xx-xxxxxxx"></div>
+          <div class="bdm-field"><label>Email (optional)</label><input data-key="email" type="email"></div>
+          <div class="bdm-field full"><label>Full address (optional)</label><input data-key="address" type="text"></div>
+        </div>
+      </div>
+      <div class="bdm-sec">
+        <h3>7 · Partner Expectation</h3>
+        <div class="bdm-grid">
+          <div class="bdm-field"><label>Age</label><input data-key="pAge" type="text" placeholder="e.g. 22 – 27 years"></div>
+          <div class="bdm-field"><label>Height</label><input data-key="pHeight" type="text" placeholder="e.g. 5 ft 4 in or above"></div>
+          <div class="bdm-field"><label>Education</label><input data-key="pEducation" type="text" placeholder="e.g. Graduate"></div>
+          <div class="bdm-field"><label>Occupation</label><input data-key="pOccupation" type="text" placeholder="e.g. Any respectable job"></div>
+          <div class="bdm-field"><label>City</label><input data-key="pCity" type="text" placeholder="e.g. Lahore / anywhere in Punjab"></div>
+          <div class="bdm-field full"><label>Other expectation</label><input data-key="pNote" type="text" placeholder="e.g. Religious, family-oriented"></div>
+        </div>
+      </div>
+      <div class="bdm-sec">
+        <h3>8 · Photo</h3>
+        <div class="bdm-photo-row">
+          <input type="file" id="bdmPhotoInput" accept="image/*">
+          <img class="bdm-thumb" id="bdmThumb" alt="Photo preview">
+          <span class="bdm-photo-ok" id="bdmPhotoOk">✓ Photo added</span>
+          <span class="bdm-photo-name" id="bdmPhotoName"></span>
+          <button type="button" class="bdm-btn ghost" id="bdmPhotoRemove" style="display:none">Remove photo</button>
+        </div>
+        <div class="bdm-photo-adj" id="bdmPhotoAdj" style="display:none">
+          <div class="bdm-adj-row"><label for="bdmPhotoZoom">Photo zoom</label><input type="range" id="bdmPhotoZoom" min="100" max="200" step="1" value="100"><span id="bdmPhotoZoomVal">100%</span></div>
+          <div class="bdm-adj-row"><label for="bdmPhotoPosY">Face up / down</label><input type="range" id="bdmPhotoPosY" min="0" max="100" step="1" value="25"><span id="bdmPhotoPosYVal">25%</span></div>
+          <p class="bdm-hint">If the face is not sitting right in the frame, adjust these — the preview and the downloaded PNG use exactly the same setting.</p>
+        </div>
+        <p class="bdm-hint">Your photo is NOT uploaded anywhere — it stays in your browser.</p>
+      </div>
+      <div class="bdm-sec">
+        <h3>9 · More About</h3>
+        <div class="bdm-grid">
+          <div class="bdm-field full"><label>Hobbies &amp; interests</label><input data-key="hobbies" type="text" placeholder="e.g. Reading, cooking, cricket"></div>
+          <div class="bdm-field full"><label>About me (2–3 lines)</label><textarea data-key="about" placeholder="A short, honest introduction…"></textarea></div>
+        </div>
+      </div>
+      <div class="bdm-status" id="bdmStatus"></div>
+    </form>
+    <div class="bdm-preview-wrap">
+      <div class="bdm-sheet tpl-royal" id="bdmSheet"></div>
+    </div>
+  </div>
+</div>
+<!--BDM-HTML-END-->
+
+  <div class="ad-slot" data-ad-slot="middle">Advertisement</div>
+
+  <section class="content" id="howto">
+    <h2>How to make your biodata</h2>
+    <div class="steps">
+      <div><b>Step 1 — Fill the form.</b><br>Only the name is required. Anything you leave empty simply won't appear on the biodata.</div>
+      <div><b>Step 2 — Pick a design.</b><br>Tap one of the five bold, colourful template cards — Royal Gold, Islamic Green, Rose Pink, Ocean Blue or Royal Purple — switch the preview labels between English and اردو, and add a photo if you wish.</div>
+      <div><b>Step 3 — Download or print.</b><br>Save a high-quality PNG image to share on WhatsApp, or print / save as PDF on A4 paper.</div>
+    </div>
+  </section>
+
+  <section class="content" id="privacy-note">
+    <h2>Your data stays on your device</h2>
+    <p>This tool has no server and no database. Everything you type — including the photo — is processed inside your own browser and is never uploaded, stored, or shared. Your typed details are saved automatically on this device only, so closing the page won't lose them — your photo is never saved and needs adding again. That is why there is no sign-up and no account.</p>
+  </section>
+
+  <section class="content" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is this biodata maker really free?</summary><p>Yes, completely free. No trial, no premium version, no payment.</p></details>
+    <details><summary>Will there be a watermark on my biodata?</summary><p>No. There is no watermark on the PNG or the printed/PDF version — your biodata is clean, exactly as you see it in the preview.</p></details>
+    <details><summary>Is my photo uploaded to a server?</summary><p>No. Your photo is read inside your browser only, placed into the design, and never sent anywhere. The same is true for everything you type.</p></details>
+    <details><summary>Can I make a biodata in Urdu?</summary><p>Yes — use the "اردو labels" button above the form to switch all the preview labels to Urdu. The details you type stay exactly as you typed them, so you can type values in Urdu or English.</p></details>
+    <details><summary>Should I share my full address and phone number?</summary><p>Many families share only their city in the first biodata and exchange phone numbers and full addresses later, once both sides are comfortable. The city-only approach is a sensible privacy habit.</p></details>
+  </section>
+
+  <div class="ad-slot" data-ad-slot="bottom">Advertisement</div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="#privacy-note">Privacy</a>
+      <a href="#howto">About</a>
+      <a href="#faq">Contact</a>
+    </nav>
+    <p class="fineprint">Marriage Biodata Maker — a free tool. Sample data shown by the "Fill sample data" button is fictional and only demonstrates the design.</p>
+  </div>
+</footer>
+<script>
+// Activate ad slots only when ads-config.js says so (inactive by default).
+(function(){try{if(window.ADS_CONFIG&&window.ADS_CONFIG.enabled){document.querySelectorAll('.ad-slot').forEach(function(s){if(window.ADS_CONFIG.slots[s.getAttribute('data-ad-slot')]){s.classList.add('on');}});}}catch(e){}})();
+</script>
+<script id="bdmJs">
+//BDM-JS-BEGIN
+'use strict';
+/* ============ Labels (every preview field, both languages) ============ */
+var BDM_LABELS = {
+  en: {
+    title: 'MARRIAGE BIODATA',
+    biodataFor: 'Biodata for',
+    sec_personal: 'Personal Details',
+    sec_religion: 'Religion & Background',
+    sec_education: 'Education & Career',
+    sec_family: 'Family Details',
+    sec_horoscope: 'Horoscope Details',
+    sec_contact: 'Contact & Address',
+    sec_partner: 'Partner Expectation',
+    sec_extras: 'Hobbies & About',
+    name: 'Full Name', gender: 'Biodata For', dob: 'Date of Birth', age: 'Age',
+    height: 'Height', weight: 'Weight', maritalStatus: 'Marital Status',
+    bloodGroup: 'Blood Group', complexion: 'Complexion', healthNote: 'Health Note',
+    religion: 'Religion', sect: 'Sect', caste: 'Caste / Biradari',
+    motherTongue: 'Mother Tongue', languages: 'Languages Known',
+    qualification: 'Qualification', institute: 'Institute', occupation: 'Occupation',
+    employer: 'Employer / Business', income: 'Monthly Income',
+    fatherName: "Father's Name", fatherOcc: "Father's Occupation",
+    motherName: "Mother's Name", motherOcc: "Mother's Occupation",
+    siblings: 'Brothers & Sisters', familyType: 'Family Type', familyStatus: 'Family Status',
+    rashi: 'Rashi', nakshatra: 'Nakshatra', gotra: 'Gotra', manglik: 'Manglik Status',
+    birthPlace: 'Birth Place', birthTime: 'Birth Time',
+    city: 'City', area: 'Area', phone: 'Phone / WhatsApp', email: 'Email', address: 'Address',
+    pAge: 'Age', pHeight: 'Height', pEducation: 'Education', pOccupation: 'Occupation',
+    pCity: 'City', pNote: 'Other Expectation',
+    hobbies: 'Hobbies & Interests', about: 'About Me',
+    years: 'years', emptyNote: 'Your biodata preview will appear here as you type.'
+  },
+  ur: {
+    title: 'شادی بائیو ڈیٹا',
+    biodataFor: 'بائیو ڈیٹا برائے',
+    sec_personal: 'ذاتی معلومات',
+    sec_religion: 'مذہب و پس منظر',
+    sec_education: 'تعلیم و پیشہ',
+    sec_family: 'خاندانی تفصیلات',
+    sec_horoscope: 'زائچہ کی تفصیلات',
+    sec_contact: 'رابطہ و پتہ',
+    sec_partner: 'شریکِ حیات کی ترجیحات',
+    sec_extras: 'مشاغل و تعارف',
+    name: 'پورا نام', gender: 'بائیو ڈیٹا برائے', dob: 'تاریخ پیدائش', age: 'عمر',
+    height: 'قد', weight: 'وزن', maritalStatus: 'ازدواجی حیثیت',
+    bloodGroup: 'بلڈ گروپ', complexion: 'رنگت', healthNote: 'صحت سے متعلق نوٹ',
+    religion: 'مذہب', sect: 'مسلک', caste: 'ذات / برادری',
+    motherTongue: 'مادری زبان', languages: 'زبانیں',
+    qualification: 'تعلیمی قابلیت', institute: 'ادارہ', occupation: 'پیشہ',
+    employer: 'آجر / کاروبار', income: 'ماہانہ آمدنی',
+    fatherName: 'والد کا نام', fatherOcc: 'والد کا پیشہ',
+    motherName: 'والدہ کا نام', motherOcc: 'والدہ کا پیشہ',
+    siblings: 'بہن بھائی', familyType: 'خاندانی نظام', familyStatus: 'خاندانی حیثیت',
+    rashi: 'راشی', nakshatra: 'نکشتر', gotra: 'گوتر', manglik: 'منگلک حیثیت',
+    birthPlace: 'جائے پیدائش', birthTime: 'وقت پیدائش',
+    city: 'شہر', area: 'علاقہ', phone: 'فون / واٹس ایپ', email: 'ای میل', address: 'پتہ',
+    pAge: 'عمر', pHeight: 'قد', pEducation: 'تعلیم', pOccupation: 'پیشہ',
+    pCity: 'شہر', pNote: 'دیگر ترجیحات',
+    hobbies: 'مشاغل و دلچسپیاں', about: 'میرے بارے میں',
+    years: 'سال', emptyNote: 'آپ کے لکھتے ہی بائیو ڈیٹا یہاں نظر آئے گا۔'
+  }
+};
+/* ============ Preview structure: sections -> field keys ============ */
+var BDM_SECTIONS = [
+  { id: 'personal', titleKey: 'sec_personal', keys: ['dob', 'age', 'height', 'weight', 'maritalStatus', 'bloodGroup', 'complexion', 'healthNote'] },
+  { id: 'religion', titleKey: 'sec_religion', keys: ['religion', 'sect', 'caste', 'motherTongue', 'languages'] },
+  { id: 'education', titleKey: 'sec_education', keys: ['qualification', 'institute', 'occupation', 'employer', 'income'] },
+  { id: 'family', titleKey: 'sec_family', keys: ['fatherName', 'fatherOcc', 'motherName', 'motherOcc', 'siblings', 'familyType', 'familyStatus'] },
+  { id: 'horoscope', titleKey: 'sec_horoscope', keys: ['rashi', 'nakshatra', 'gotra', 'manglik', 'birthPlace', 'birthTime'] },
+  { id: 'contact', titleKey: 'sec_contact', keys: ['city', 'area', 'phone', 'email', 'address'] },
+  { id: 'partner', titleKey: 'sec_partner', keys: ['pAge', 'pHeight', 'pEducation', 'pOccupation', 'pCity', 'pNote'] },
+  { id: 'extras', titleKey: 'sec_extras', keys: ['hobbies', 'about'] }
+];
+var BDM_HORO_KEYS = ['rashi', 'nakshatra', 'gotra', 'manglik', 'birthPlace', 'birthTime'];
+/* ============ Templates: 5 bold, vivid designs (single source for picker + sheet) ============ */
+var BDM_TEMPLATES = [
+  { id: 'royal', name: 'Royal Gold', emoji: '👑', desc: 'Deep maroon & antique gold — rich, classic and festive', colors: ['#7f1d2d', '#d4a017', '#fdf3d8'], grad: ['#7f1d2d', '#a31621'], frame: 'rect' },
+  { id: 'green', name: 'Islamic Green', emoji: '☪', desc: 'Vivid emerald & gold, with a ﷽ header', colors: ['#046a38', '#d4a017', '#e8f8ee'], grad: ['#046a38', '#0aa655'], frame: 'rect' },
+  { id: 'rose', name: 'Rose Pink', emoji: '🌹', desc: 'Bold berry & magenta — bright and joyful', colors: ['#c2185b', '#e91e63', '#fdeef4'], grad: ['#c2185b', '#e91e63'], frame: 'rect' },
+  { id: 'ocean', name: 'Ocean Blue', emoji: '🌊', desc: 'Deep sea blue & vivid teal — fresh and striking', colors: ['#01579b', '#00acc1', '#e3f4fb'], grad: ['#01579b', '#00acc1'], frame: 'rect' },
+  { id: 'purple', name: 'Royal Purple', emoji: '💜', desc: 'Rich royal violet — regal and eye-catching', colors: ['#5e35b1', '#9575cd', '#f1eafd'], grad: ['#5e35b1', '#9575cd'], frame: 'rect' }
+];
+function bdmValidTpl(id) {
+  for (var i = 0; i < BDM_TEMPLATES.length; i++) if (BDM_TEMPLATES[i].id === id) return id;
+  return 'royal';
+}
+function bdmTplCardsHtml(current) {
+  return BDM_TEMPLATES.map(function (t) {
+    var chips = t.colors.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('');
+    return '<button type="button" class="bdm-tplcard' + (t.id === current ? ' on' : '') + '" data-tpl="' + t.id + '">' +
+      '<span class="bdm-tplcard-check">✓ Selected</span>' +
+      '<span class="bdm-tplcard-banner" style="background:linear-gradient(135deg,' + t.grad[0] + ',' + t.grad[1] + ')"></span>' +
+      '<span class="bdm-tplcard-name">' + t.emoji + ' ' + t.name + '</span>' +
+      '<span class="bdm-chips">' + chips + '</span>' +
+      '<span class="bdm-tplcard-desc">' + t.desc + '</span></button>';
+  }).join('');
+}
+/* ============ Pure helpers (unit-tested) ============ */
+function bdmComputeAge(dobStr, now) {
+  if (!dobStr) return null;
+  var parts = String(dobStr).split('-');
+  if (parts.length !== 3) return null;
+  var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10) - 1, d = parseInt(parts[2], 10);
+  if (isNaN(y) || isNaN(m) || isNaN(d)) return null;
+  now = now || new Date();
+  var age = now.getFullYear() - y;
+  if (now.getMonth() < m || (now.getMonth() === m && now.getDate() < d)) age--;
+  return age >= 0 && age < 130 ? age : null;
+}
+function bdmFormatDob(dobStr) {
+  if (!dobStr) return '';
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var p = String(dobStr).split('-');
+  if (p.length !== 3) return dobStr;
+  var mi = parseInt(p[1], 10) - 1;
+  return parseInt(p[2], 10) + ' ' + (months[mi] || p[1]) + ' ' + p[0];
+}
+/* Build the preview model: only non-empty fields appear. */
+function bdmBuildModel(state, lang) {
+  var L = BDM_LABELS[lang] || BDM_LABELS.en;
+  var sections = [];
+  BDM_SECTIONS.forEach(function (sec) {
+    var rows = [];
+    sec.keys.forEach(function (key) {
+      var value = '';
+      if (key === 'age') {
+        var a = bdmComputeAge(state.dob);
+        if (a !== null) value = a + ' ' + L.years;
+      } else if (key === 'dob') {
+        value = bdmFormatDob(state.dob);
+      } else {
+        value = (state[key] == null ? '' : String(state[key])).trim();
+      }
+      if (value) rows.push({ key: key, label: L[key], value: value });
+    });
+    if (rows.length) sections.push({ id: sec.id, title: L[sec.titleKey], rows: rows });
+  });
+  return {
+    title: L.title,
+    biodataFor: state.gender ? (L.biodataFor + ' — ' + state.gender) : '',
+    name: (state.name || '').trim(),
+    hasPhoto: !!state.photo,
+    sections: sections,
+    emptyNote: L.emptyNote,
+    isEmpty: sections.length === 0 && !(state.name || '').trim()
+  };
+}
+var BDM_SAMPLE = {
+  name: 'Ahmed Raza (Sample)', gender: 'Son', dob: '1998-05-14', height: '5 ft 9 in', weight: '70 kg',
+  maritalStatus: 'Never Married', bloodGroup: 'B+', complexion: 'Fair', healthNote: '',
+  religion: 'Islam', sect: 'Sunni', caste: 'Sheikh', motherTongue: 'Urdu', languages: 'Urdu, English, Punjabi',
+  qualification: 'MBA', institute: 'Punjab University, Lahore', occupation: 'Bank Officer', employer: 'A leading commercial bank', income: 'Rs. 180,000',
+  fatherName: 'Muhammad Raza (Sample)', fatherOcc: 'Retired School Teacher', motherName: 'Fatima Raza (Sample)', motherOcc: 'Housewife',
+  siblings: '2 brothers (1 married), 1 sister (married)', familyType: 'Joint', familyStatus: 'Upper Middle Class',
+  rashi: '', nakshatra: '', gotra: '', manglik: '', birthPlace: '', birthTime: '',
+  city: 'Lahore', area: 'Model Town', phone: '0300-0000000 (sample)', email: 'sample@example.com', address: '',
+  pAge: '23 – 28 years', pHeight: '5 ft 3 in or above', pEducation: 'Graduate', pOccupation: 'Any respectable profession', pCity: 'Lahore', pNote: 'Religious, family-oriented',
+  hobbies: 'Reading, travelling, cricket', about: 'A responsible and caring person who values family, honesty and Deen. Looking for a compatible life partner with mutual respect.'
+};
+/* ============ Photo placement settings (pure — unit-tested) ============ */
+var BDM_PHOTO_DEFAULTS = { zoom: 100, posY: 25 };
+function bdmClampNum(v, lo, hi, dflt) {
+  v = parseFloat(v);
+  if (isNaN(v)) return dflt;
+  return v < lo ? lo : (v > hi ? hi : v);
+}
+function bdmPhotoSettings(state) {
+  return {
+    zoom: bdmClampNum(state.photoZoom, 100, 200, BDM_PHOTO_DEFAULTS.zoom),
+    posY: bdmClampNum(state.photoPosY, 0, 100, BDM_PHOTO_DEFAULTS.posY)
+  };
+}
+/* Placement technique (chosen for preview/PNG agreement): the <img> sits
+   inside a fixed passport-ratio frame with overflow:hidden. Zoom is done by
+   sizing the img LARGER than the frame (width/height %), centred via
+   left/top %, and the vertical slider sets object-position — no CSS
+   transforms, which html2canvas renders only partially. html2canvas handles
+   percentage sizes, absolute offsets and object-fit/object-position well,
+   so the downloaded PNG matches the on-screen preview. */
+function bdmPhotoImgStyle(state) {
+  var s = bdmPhotoSettings(state);
+  var off = (100 - s.zoom) / 2;
+  return 'width:' + s.zoom + '%;height:' + s.zoom + '%;left:' + off + '%;top:' + off + '%;object-position:50% ' + s.posY + '%';
+}
+function bdmSetPhotoZoom(state, v) { state.photoZoom = bdmClampNum(v, 100, 200, BDM_PHOTO_DEFAULTS.zoom); return state.photoZoom; }
+function bdmSetPhotoPosY(state, v) { state.photoPosY = bdmClampNum(v, 0, 100, BDM_PHOTO_DEFAULTS.posY); return state.photoPosY; }
+function bdmResetPhotoSettings(state) {
+  state.photoZoom = BDM_PHOTO_DEFAULTS.zoom;
+  state.photoPosY = BDM_PHOTO_DEFAULTS.posY;
+}
+/* ============ App state + rendering (browser only) ============ */
+var bdmState = { lang: 'en', tpl: 'royal', photo: null, photoZoom: BDM_PHOTO_DEFAULTS.zoom, photoPosY: BDM_PHOTO_DEFAULTS.posY };
+/* ============ Draft autosave (local only, never leaves the device) ============ */
+var BDM_DRAFT_KEY = 'bdm-draft-v1';
+function bdmDraftStore() { try { return (typeof localStorage !== 'undefined') ? localStorage : null; } catch (e) { return null; } }
+function bdmDraftFromState(state) {
+  var fields = {};
+  Object.keys(state).forEach(function (k) { if (k !== 'photo' && k !== 'tpl' && k !== 'lang' && k !== 'photoZoom' && k !== 'photoPosY') fields[k] = state[k]; });
+  return { tpl: state.tpl, lang: state.lang, fields: fields };
+}
+function bdmDraftSave(state) {
+  var s = bdmDraftStore(); if (!s) return false;
+  try { s.setItem(BDM_DRAFT_KEY, JSON.stringify(bdmDraftFromState(state))); return true; } catch (e) { return false; }
+}
+function bdmDraftLoad() {
+  var s = bdmDraftStore(); if (!s) return null;
+  try { var raw = s.getItem(BDM_DRAFT_KEY); if (!raw) return null; var d = JSON.parse(raw); return (d && d.fields) ? d : null; } catch (e) { return null; }
+}
+function bdmDraftClear() { var s = bdmDraftStore(); if (!s) return; try { s.removeItem(BDM_DRAFT_KEY); } catch (e) {} }
+function bdmDraftHasContent(d) {
+  if (!d || !d.fields) return false;
+  return Object.keys(d.fields).some(function (k) { return String(d.fields[k] || '').trim() !== ''; });
+}
+
+function bdmEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+/* Build the sheet's full HTML from state (pure — unit-tested).
+   The photo is a real <img> whose src IS the data URL, so it is visible
+   immediately and html2canvas captures it like any other image. It sits in
+   a fixed passport-ratio frame inside the header, as a sibling AFTER the
+   name/title block — space is reserved by the flex layout, so the photo
+   never overlaps the name, title or first section, and with no photo the
+   header simply spans the full width. */
+function bdmSheetHtml(state, lang) {
+  var model = bdmBuildModel(state, lang);
+  var ur = lang === 'ur';
+  var h = '';
+  if (state.tpl === 'green') h += '<div class="bdm-band"></div>';
+  h += '<div class="bdm-head">';
+  h += '<div class="bdm-head-main">';
+  h += '<div class="bdm-bismillah">﷽</div>';
+  h += '<div class="bdm-title">' + bdmEsc(model.title) + '</div>';
+  if (model.biodataFor) h += '<div class="bdm-for">' + bdmEsc(model.biodataFor) + '</div>';
+  if (model.name) h += '<div class="bdm-name">' + bdmEsc(model.name) + '</div>';
+  h += '</div>';
+  if (model.hasPhoto) h += '<div class="bdm-photo-frame"><img class="bdm-photo" id="bdmSheetPhoto" alt="Photo" style="' + bdmPhotoImgStyle(state) + '" src="' + bdmEsc(state.photo) + '"></div>';
+  h += '</div>';
+  if (model.isEmpty) {
+    h += '<div class="bdm-empty-note">' + bdmEsc(model.emptyNote) + '</div>';
+  }
+  model.sections.forEach(function (sec) {
+    h += '<div class="bdm-secT">' + bdmEsc(sec.title) + '</div>';
+    var tableRows = [];
+    var aboutRow = null;
+    sec.rows.forEach(function (r) {
+      if (sec.id === 'extras' && r.key === 'about') aboutRow = r; else tableRows.push(r);
+    });
+    if (tableRows.length) {
+      h += '<table>';
+      tableRows.forEach(function (r) {
+        h += '<tr><td class="k' + (ur ? ' ur' : '') + '">' + bdmEsc(r.label) + '</td><td>' + bdmEsc(r.value) + '</td></tr>';
+      });
+      h += '</table>';
+    }
+    if (aboutRow) {
+      h += '<div class="bdm-about-label' + (ur ? ' ur' : '') + '">' + bdmEsc(aboutRow.label) + '</div>';
+      h += '<p class="bdm-about-text">' + bdmEsc(aboutRow.value) + '</p>';
+    }
+  });
+  return h;
+}
+function bdmRender() {
+  var sheet = document.getElementById('bdmSheet');
+  if (!sheet) return;
+  sheet.innerHTML = bdmSheetHtml(bdmState, bdmState.lang);
+}
+/* Read a chosen photo file into a data URL (FileReader injectable for tests). */
+function bdmReadPhotoFile(file, onDone) {
+  if (!file || typeof FileReader === 'undefined') return false;
+  var reader = new FileReader();
+  reader.onload = function () { onDone(reader.result); };
+  reader.readAsDataURL(file);
+  return true;
+}
+function bdmStatus(msg, isErr) {
+  var el = document.getElementById('bdmStatus');
+  if (el) { el.textContent = msg || ''; el.className = 'bdm-status' + (isErr ? ' err' : ''); }
+}
+function bdmInit() {
+  var root = document.getElementById('bdmRoot');
+  if (!root) return;
+  var form = document.getElementById('bdmForm');
+  var sheet = document.getElementById('bdmSheet');
+  function syncFromForm() {
+    form.querySelectorAll('[data-key]').forEach(function (el) { bdmState[el.getAttribute('data-key')] = el.value; });
+  }
+  function fillForm(data) {
+    form.querySelectorAll('[data-key]').forEach(function (el) {
+      var k = el.getAttribute('data-key');
+      el.value = data[k] != null ? data[k] : '';
+    });
+    var horo = document.getElementById('bdmHoroFields');
+    var tog = document.getElementById('bdmHoroToggle');
+    var anyHoro = BDM_HORO_KEYS.some(function (k) { return (data[k] || '').trim(); });
+    if (anyHoro) { horo.style.display = ''; tog.checked = true; }
+    syncFromForm(); bdmRender();
+  }
+  form.addEventListener('input', function () { syncFromForm(); bdmRender(); bdmDraftSave(bdmState); });
+  form.addEventListener('change', function () { syncFromForm(); bdmRender(); bdmDraftSave(bdmState); });
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  /* Templates — visual picker cards, rendered from BDM_TEMPLATES */
+  var tplBar = document.getElementById('bdmTplBar');
+  tplBar.innerHTML = bdmTplCardsHtml(bdmState.tpl);
+  function markTplCards() {
+    tplBar.querySelectorAll('.bdm-tplcard').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tpl') === bdmState.tpl);
+    });
+  }
+  tplBar.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-tpl]');
+    if (!btn) return;
+    bdmState.tpl = bdmValidTpl(btn.getAttribute('data-tpl'));
+    sheet.className = 'bdm-sheet tpl-' + bdmState.tpl;
+    markTplCards();
+    bdmRender();
+    bdmDraftSave(bdmState);
+  });
+  /* Language */
+  document.getElementById('bdmLangEn').addEventListener('click', function () {
+    bdmState.lang = 'en';
+    document.getElementById('bdmLangEn').classList.add('on');
+    document.getElementById('bdmLangUr').classList.remove('on');
+    bdmRender(); bdmDraftSave(bdmState);
+  });
+  document.getElementById('bdmLangUr').addEventListener('click', function () {
+    bdmState.lang = 'ur';
+    document.getElementById('bdmLangUr').classList.add('on');
+    document.getElementById('bdmLangEn').classList.remove('on');
+    bdmRender(); bdmDraftSave(bdmState);
+  });
+  /* Horoscope toggle */
+  document.getElementById('bdmHoroToggle').addEventListener('change', function (e) {
+    document.getElementById('bdmHoroFields').style.display = e.target.checked ? '' : 'none';
+  });
+  /* Photo */
+  var bdmAdjEl = document.getElementById('bdmPhotoAdj');
+  var bdmZoomEl = document.getElementById('bdmPhotoZoom');
+  var bdmPosYEl = document.getElementById('bdmPhotoPosY');
+  document.getElementById('bdmPhotoInput').addEventListener('change', function (e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var started = bdmReadPhotoFile(file, function (dataUrl) {
+      bdmState.photo = dataUrl;
+      var th = document.getElementById('bdmThumb');
+      th.src = dataUrl; th.style.display = 'block';
+      document.getElementById('bdmPhotoOk').style.display = 'inline-block';
+      document.getElementById('bdmPhotoName').textContent = file.name || '';
+      document.getElementById('bdmPhotoRemove').style.display = '';
+      bdmAdjEl.style.display = '';
+      bdmRender();
+      bdmStatus('Photo added — it is showing in the preview. Use the zoom / up-down sliders if the face is not sitting right.');
+    });
+    if (!started) bdmStatus('This browser could not read that photo file. Please try another image.', true);
+  });
+  /* Photo placement sliders — live-update the settings on state, then
+     re-render; the settings live on bdmState so they survive template
+     switches and are baked into the sheet HTML the PNG export captures. */
+  bdmZoomEl.addEventListener('input', function () {
+    var v = bdmSetPhotoZoom(bdmState, bdmZoomEl.value);
+    document.getElementById('bdmPhotoZoomVal').textContent = Math.round(v) + '%';
+    bdmRender();
+  });
+  bdmPosYEl.addEventListener('input', function () {
+    var v = bdmSetPhotoPosY(bdmState, bdmPosYEl.value);
+    document.getElementById('bdmPhotoPosYVal').textContent = Math.round(v) + '%';
+    bdmRender();
+  });
+  document.getElementById('bdmPhotoRemove').addEventListener('click', function () {
+    bdmState.photo = null;
+    bdmResetPhotoSettings(bdmState);
+    bdmZoomEl.value = BDM_PHOTO_DEFAULTS.zoom;
+    bdmPosYEl.value = BDM_PHOTO_DEFAULTS.posY;
+    document.getElementById('bdmPhotoZoomVal').textContent = BDM_PHOTO_DEFAULTS.zoom + '%';
+    document.getElementById('bdmPhotoPosYVal').textContent = BDM_PHOTO_DEFAULTS.posY + '%';
+    bdmAdjEl.style.display = 'none';
+    document.getElementById('bdmPhotoInput').value = '';
+    document.getElementById('bdmThumb').style.display = 'none';
+    document.getElementById('bdmPhotoOk').style.display = 'none';
+    document.getElementById('bdmPhotoName').textContent = '';
+    document.getElementById('bdmPhotoRemove').style.display = 'none';
+    bdmRender();
+  });
+  /* Sample + clear */
+  document.getElementById('bdmSample').addEventListener('click', function () {
+    fillForm(BDM_SAMPLE);
+    bdmStatus('Sample data filled — replace it with your own details. The sample is fictional.');
+  });
+  document.getElementById('bdmClear').addEventListener('click', function () {
+    if (!window.confirm('Clear all fields? This cannot be undone.')) return;
+    form.reset();
+    document.getElementById('bdmPhotoRemove').click();
+    var rel = form.querySelector('[data-key="religion"]');
+    if (rel) rel.value = 'Islam';
+    syncFromForm(); bdmRender(); bdmDraftClear(); bdmStatus('Cleared.');
+  });
+  /* PNG download */
+  document.getElementById('bdmPng').addEventListener('click', function () {
+    if (typeof window.html2canvas === 'undefined') {
+      bdmStatus('The image library could not be loaded (check your internet connection). Opening Print instead — choose "Save as PDF" there.', true);
+      window.print();
+      return;
+    }
+    bdmStatus('Preparing your image…');
+    window.html2canvas(sheet, { scale: 3, useCORS: true, backgroundColor: null }).then(function (canvas) {
+      var a = document.createElement('a');
+      a.download = 'marriage-biodata.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      bdmStatus('PNG downloaded — ready to share on WhatsApp.');
+    }).catch(function () {
+      bdmStatus('Image download failed in this browser. Please use Print / Save PDF instead.', true);
+    });
+  });
+  /* Print */
+  document.getElementById('bdmPrint').addEventListener('click', function () { window.print(); });
+  /* Restore a saved draft (text only - a photo is never stored). */
+  var draft = bdmDraftLoad();
+  if (draft && bdmDraftHasContent(draft)) {
+    if (draft.tpl) {
+      bdmState.tpl = bdmValidTpl(draft.tpl); /* older drafts may name a retired template */
+      sheet.className = 'bdm-sheet tpl-' + bdmState.tpl;
+      markTplCards();
+    }
+    if (draft.lang === 'ur') {
+      bdmState.lang = 'ur';
+      document.getElementById('bdmLangUr').classList.add('on');
+      document.getElementById('bdmLangEn').classList.remove('on');
+    }
+    fillForm(draft.fields);
+    bdmStatus('Your last draft was restored - your photo needs adding again.');
+  }
+  syncFromForm(); bdmRender();
+}
+if (typeof document !== 'undefined' && document.getElementById && document.getElementById('bdmRoot')) {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bdmInit);
+  else bdmInit();
+}
+//BDM-JS-END
+</script>
+</body>
+</html>
