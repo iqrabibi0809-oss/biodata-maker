@@ -536,6 +536,17 @@ function bdmInit() {
   if (!root) return;
   var form = document.getElementById('bdmForm');
   var sheet = document.getElementById('bdmSheet');
+  /* Accessibility: give every form control an accessible name from its visible label */
+  root.querySelectorAll('input, select, textarea').forEach(function (el) {
+    if (el.getAttribute('aria-label')) return;
+    if (el.id && root.querySelector('label[for="' + el.id + '"]')) return;
+    if (el.closest('label')) return;
+    var field = el.closest('.bdm-field');
+    var lab = field ? field.querySelector('label') : null;
+    var name = lab ? lab.textContent.replace(/\s*\*\s*$/, '').trim() : '';
+    if (!name && el.id === 'bdmPhotoInput') name = 'Upload photo';
+    if (name) el.setAttribute('aria-label', name);
+  });
   function syncFromForm() {
     form.querySelectorAll('[data-key]').forEach(function (el) { bdmState[el.getAttribute('data-key')] = el.value; });
   }
