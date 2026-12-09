@@ -20,13 +20,6 @@
 .bdm-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
 .bdm-btn{border:1px solid #b45309;background:#b45309;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600}
 .bdm-btn.sec{background:#fff;color:#7c2d12}, .bdm-btn.wa{background:#25d366;border-color:#1eb856;color:#fff}
-.bdm-sharebar{display:flex;align-items:center;gap:8px;margin:0 0 14px}
-.bdm-share-label{font-size:.85rem;font-weight:600;color:#4b5563}
-.bdm-share-ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;padding:0;text-decoration:none}
-.bdm-share-ic img{width:20px;height:20px;display:block}
-.bdm-share-ic.wa{background:#25d366}.bdm-share-ic.fb{background:#1877f2}.bdm-share-ic.x{background:#000}
-.bdm-share-ic.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
-.bdm-share-ic:hover{filter:brightness(1.12)}
 .bdm-btn.ghost{background:#fff;color:#4b5563;border-color:#d6cfc0}
 .bdm-btn:hover{filter:brightness(1.07)}
 .bdm-seg{display:inline-flex;border:1px solid #d6cfc0;border-radius:8px;overflow:hidden}
@@ -192,12 +185,6 @@
     <button type="button" class="bdm-btn sec" id="bdmJpg">⬇ Download JPG</button>
     <button type="button" class="bdm-btn sec" id="bdmPrint">🖨 Print / Save PDF</button>
     <button type="button" class="bdm-btn wa" id="bdmWhatsApp">💬 Share on WhatsApp</button>
-  </div>
-  <div class="bdm-sharebar"><span class="bdm-share-label">Share:</span>
-    <a class="bdm-share-ic wa" id="bdmShareWa" href="#" title="Share on WhatsApp" aria-label="Share on WhatsApp"><img alt="" src="https://cdn.simpleicons.org/whatsapp/white"></a>
-    <a class="bdm-share-ic fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frishtabiodata.blogspot.com%2F" target="_blank" rel="noopener" title="Share on Facebook" aria-label="Share on Facebook"><img alt="" src="https://cdn.simpleicons.org/facebook/white"></a>
-    <a class="bdm-share-ic x" href="https://twitter.com/intent/tweet?text=Create%20a%20beautiful%20marriage%20biodata%20online%20%E2%80%94%20free%2C%20no%20sign-up%2C%20no%20watermark&amp;url=https%3A%2F%2Frishtabiodata.blogspot.com%2F" target="_blank" rel="noopener" title="Share on X (Twitter)" aria-label="Share on X (Twitter)"><img alt="" src="https://cdn.simpleicons.org/x/white"></a>
-    <button type="button" class="bdm-share-ic ig" id="bdmShareIg" title="Share on Instagram" aria-label="Share on Instagram"><img alt="" src="https://cdn.simpleicons.org/instagram/white"></button>
   </div>
   <select class="bdm-tplselect" id="bdmTplSelect" aria-label="Select template"><option value="">Select template</option></select>
   <div class="bdm-tplbar" id="bdmTplBar" role="group" aria-label="Choose a biodata template"></div>
@@ -870,26 +857,6 @@ function bdmInit() {
         }
       }, 'image/png');
     }).catch(function () { textShare(); });
-  });
-  /* Social share icons: the WhatsApp icon reuses the PNG share above.
-     Facebook and X share the site link (that is all those platforms
-     accept). Instagram offers no web share link at all, so its icon uses
-     the phone share sheet when available and otherwise copies the link. */
-  document.getElementById('bdmShareWa').addEventListener('click', function (e) {
-    e.preventDefault();
-    document.getElementById('bdmWhatsApp').click();
-  });
-  document.getElementById('bdmShareIg').addEventListener('click', function () {
-    var shareData = { title: 'Marriage Biodata Maker', text: 'Create a beautiful marriage biodata online - free, no sign-up, no watermark', url: 'https://rishtabiodata.blogspot.com/' };
-    if (typeof navigator !== 'undefined' && navigator.share) {
-      navigator.share(shareData).catch(function () {});
-    } else if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(shareData.url).then(function () {
-        bdmStatus('Site link copied - paste it in Instagram. (Instagram does not offer a direct share link.)');
-      }).catch(function () { bdmStatus('Copy this link for Instagram: ' + shareData.url); });
-    } else {
-      bdmStatus('Copy this link for Instagram: ' + shareData.url);
-    }
   });
   /* Restore a saved draft (text only - a photo is never stored). */
   var draft = bdmDraftLoad();
