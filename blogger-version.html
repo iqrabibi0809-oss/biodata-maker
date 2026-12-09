@@ -55,6 +55,8 @@
 .bdm-sheet .bdm-head{display:flex;align-items:flex-start;gap:18px;margin:-30px -34px 16px;padding:24px 34px 20px;position:relative}
 .bdm-sheet .bdm-head-main{flex:1 1 auto;min-width:0;text-align:center}
 .bdm-sheet .bdm-bismillah{font-size:1.5rem;line-height:1.4;display:none}
+.bdm-sheet .bdm-bismillah-line{text-align:center;font-size:1.3rem;font-weight:700;line-height:1.6;margin:-14px 0 10px;color:#7f1d2d}
+.bdm-sheet .bdm-head-after{margin-top:0}
 .bdm-sheet .bdm-title{font-size:1.45rem;letter-spacing:3px;font-weight:700;margin:2px 0}
 .bdm-sheet .bdm-for{font-size:.9rem;letter-spacing:1px;text-transform:uppercase;opacity:.75}
 .bdm-sheet .bdm-name{font-size:1.7rem;font-weight:700;margin:8px 0 2px;line-height:1.2}
@@ -81,6 +83,7 @@
 .bdm-sheet.tpl-royal td.k{color:#7f1d2d}
 .bdm-sheet.tpl-royal .bdm-about-label{color:#7f1d2d}
 .bdm-sheet.tpl-royal tr:nth-child(even) td{background:rgba(127,29,45,.05)}
+.bdm-sheet.tpl-royal .bdm-bismillah-line{color:#7f1d2d}
 /* Islamic Green — vivid emerald & gold */
 .bdm-sheet.tpl-green{background:#e8f8ee;border:2px solid #046a38;color:#123524;box-shadow:inset 0 0 0 5px #e8f8ee,inset 0 0 0 7px #d4a017,0 4px 24px rgba(0,0,0,.14)}
 .bdm-sheet.tpl-green .bdm-band{height:12px;margin:-30px -34px 0;background:repeating-linear-gradient(45deg,#046a38 0 12px,#d4a017 12px 14px,#046a38 14px 26px)}
@@ -94,6 +97,7 @@
 .bdm-sheet.tpl-green td.k{color:#046a38}
 .bdm-sheet.tpl-green .bdm-about-label{color:#046a38}
 .bdm-sheet.tpl-green tr:nth-child(even) td{background:rgba(4,106,56,.05)}
+.bdm-sheet.tpl-green .bdm-bismillah-line{color:#046a38}
 /* Rose Pink — vivid berry & magenta */
 .bdm-sheet.tpl-rose{background:#fdeef4;border:2px solid #c2185b;font-family:Georgia,'Times New Roman',serif;color:#4a1030;box-shadow:inset 0 0 0 5px #fdeef4,inset 0 0 0 7px #e91e63,0 4px 24px rgba(0,0,0,.14)}
 .bdm-sheet.tpl-rose .bdm-head{background:linear-gradient(135deg,#c2185b,#e91e63);border-bottom:3px solid #f8bbd0}
@@ -105,6 +109,7 @@
 .bdm-sheet.tpl-rose td.k{color:#c2185b}
 .bdm-sheet.tpl-rose .bdm-about-label{color:#c2185b}
 .bdm-sheet.tpl-rose tr:nth-child(even) td{background:rgba(194,24,91,.05)}
+.bdm-sheet.tpl-rose .bdm-bismillah-line{color:#c2185b}
 /* Ocean Blue — deep sea blue & vivid teal */
 .bdm-sheet.tpl-ocean{background:#e3f4fb;border:2px solid #01579b;color:#0b3049;box-shadow:inset 0 0 0 5px #e3f4fb,inset 0 0 0 7px #00acc1,0 4px 24px rgba(0,0,0,.14)}
 .bdm-sheet.tpl-ocean .bdm-head{background:linear-gradient(135deg,#01579b,#00acc1);border-bottom:3px solid #4dd0e1}
@@ -116,6 +121,7 @@
 .bdm-sheet.tpl-ocean td.k{color:#01579b}
 .bdm-sheet.tpl-ocean .bdm-about-label{color:#01579b}
 .bdm-sheet.tpl-ocean tr:nth-child(even) td{background:rgba(1,87,155,.05)}
+.bdm-sheet.tpl-ocean .bdm-bismillah-line{color:#01579b}
 /* Royal Purple — rich regal violet */
 .bdm-sheet.tpl-purple{background:#f1eafd;border:2px solid #5e35b1;color:#2e1065;box-shadow:inset 0 0 0 5px #f1eafd,inset 0 0 0 7px #9575cd,0 4px 24px rgba(0,0,0,.14)}
 .bdm-sheet.tpl-purple .bdm-head{background:linear-gradient(135deg,#5e35b1,#9575cd);border-bottom:3px solid #d1c4e9}
@@ -127,6 +133,43 @@
 .bdm-sheet.tpl-purple td.k{color:#5e35b1}
 .bdm-sheet.tpl-purple .bdm-about-label{color:#5e35b1}
 .bdm-sheet.tpl-purple tr:nth-child(even) td{background:rgba(94,53,177,.05)}
+.bdm-sheet.tpl-purple .bdm-bismillah-line{color:#5e35b1}
+/* Islamic Arch — deep emerald & gold, arched header band */
+.bdm-sheet.tpl-arch{background:#e7f4ec;border:2px solid #065f46;color:#0e2f24;box-shadow:inset 0 0 0 5px #e7f4ec,inset 0 0 0 7px #d4a017,0 4px 24px rgba(0,0,0,.14)}
+.bdm-sheet.tpl-arch .bdm-head{background:linear-gradient(135deg,#065f46,#0d9668);border-bottom:3px solid #d4a017;border-radius:120px 120px 0 0}
+.bdm-sheet.tpl-arch .bdm-title{color:#fff;font-family:Georgia,serif;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-arch .bdm-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-arch .bdm-for{color:#ffe9a8;opacity:1}
+.bdm-sheet.tpl-arch .bdm-secT{background:linear-gradient(90deg,#065f46,#0d9668);color:#fff;border-radius:4px;box-shadow:inset 0 -2px 0 #d4a017}
+.bdm-sheet.tpl-arch .bdm-photo-frame{border:3px solid #d4a017;background:#fff;border-radius:60px 60px 6px 6px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.bdm-sheet.tpl-arch td.k{color:#065f46}
+.bdm-sheet.tpl-arch .bdm-about-label{color:#065f46}
+.bdm-sheet.tpl-arch tr:nth-child(even) td{background:rgba(6,95,70,.05)}
+.bdm-sheet.tpl-arch .bdm-bismillah-line{color:#065f46}
+/* Floral Blush — soft pink & rose, elegant floral feel */
+.bdm-sheet.tpl-floral{background:#fff0f3;border:2px solid #d6336c;font-family:Georgia,'Times New Roman',serif;color:#57152d;box-shadow:inset 0 0 0 5px #fff0f3,inset 0 0 0 7px #f783ac,0 4px 24px rgba(0,0,0,.14)}
+.bdm-sheet.tpl-floral .bdm-head{background:linear-gradient(135deg,#d6336c,#f06595);border-bottom:3px solid #ffd6e0}
+.bdm-sheet.tpl-floral .bdm-title{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-floral .bdm-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-floral .bdm-for{color:#ffe3ec;opacity:1}
+.bdm-sheet.tpl-floral .bdm-secT{background:linear-gradient(90deg,#d6336c,#f06595);color:#fff;border-radius:4px}
+.bdm-sheet.tpl-floral .bdm-photo-frame{border:3px solid #fff;background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(214,51,108,.4)}
+.bdm-sheet.tpl-floral td.k{color:#d6336c}
+.bdm-sheet.tpl-floral .bdm-about-label{color:#d6336c}
+.bdm-sheet.tpl-floral tr:nth-child(even) td{background:rgba(214,51,108,.05)}
+.bdm-sheet.tpl-floral .bdm-bismillah-line{color:#d6336c}
+/* Classic Ivory — ivory & charcoal, thin double gold border, minimal and formal */
+.bdm-sheet.tpl-ivory{background:#fffdf5;border:3px double #c9a227;font-family:Georgia,'Times New Roman',serif;color:#212529;box-shadow:0 4px 24px rgba(0,0,0,.14)}
+.bdm-sheet.tpl-ivory .bdm-head{background:linear-gradient(135deg,#343a40,#5a6268);border-bottom:3px solid #c9a227}
+.bdm-sheet.tpl-ivory .bdm-title{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-ivory .bdm-name{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-ivory .bdm-for{color:#e8d9a0;opacity:1}
+.bdm-sheet.tpl-ivory .bdm-secT{background:linear-gradient(90deg,#343a40,#5a6268);color:#fff;border-radius:4px;box-shadow:inset 0 -2px 0 #c9a227}
+.bdm-sheet.tpl-ivory .bdm-photo-frame{border:3px solid #c9a227;background:#fff;border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.bdm-sheet.tpl-ivory td.k{color:#343a40}
+.bdm-sheet.tpl-ivory .bdm-about-label{color:#343a40}
+.bdm-sheet.tpl-ivory tr:nth-child(even) td{background:rgba(52,58,64,.05)}
+.bdm-sheet.tpl-ivory .bdm-bismillah-line{color:#343a40}
 </style>
 <div class="bdm-root" id="bdmRoot">
   <div class="bdm-toolbar">
@@ -137,6 +180,7 @@
     <button type="button" class="bdm-btn sec" id="bdmSample">Fill sample data</button>
     <button type="button" class="bdm-btn ghost" id="bdmClear">Clear all</button>
     <button type="button" class="bdm-btn" id="bdmPng">⬇ Download PNG</button>
+    <button type="button" class="bdm-btn sec" id="bdmJpg">⬇ Download JPG</button>
     <button type="button" class="bdm-btn sec" id="bdmPrint">🖨 Print / Save PDF</button>
   </div>
   <div class="bdm-tplbar" id="bdmTplBar" role="group" aria-label="Choose a biodata template"></div>
@@ -144,6 +188,7 @@
     <form class="bdm-panel" id="bdmForm" autocomplete="off">
       <div class="bdm-sec">
         <h3>1 · Personal Details</h3>
+        <label class="bdm-check"><input type="checkbox" id="bdmBismillahToggle" checked> Start with Bismillah</label>
         <div class="bdm-grid">
           <div class="bdm-field full"><label>Full name *</label><input data-key="name" type="text" placeholder="e.g. Muhammad Ahmed Khan"></div>
           <div class="bdm-field"><label>Biodata for</label><select data-key="gender"><option value="">— Select —</option><option>Son</option><option>Daughter</option></select></div>
@@ -203,6 +248,7 @@
       <div class="bdm-sec">
         <h3>6 · Contact &amp; Address</h3>
         <p class="bdm-hint">Privacy tip: many families share only the city first and exchange full address/phone later.</p>
+        <label class="bdm-check"><input type="checkbox" id="bdmHideContactToggle"> Hide contact details (for sharing in groups)</label>
         <div class="bdm-grid">
           <div class="bdm-field"><label>City</label><input data-key="city" type="text" placeholder="e.g. Lahore"></div>
           <div class="bdm-field"><label>Area</label><input data-key="area" type="text" placeholder="e.g. Gulberg"></div>
@@ -328,13 +374,16 @@ var BDM_SECTIONS = [
   { id: 'extras', titleKey: 'sec_extras', keys: ['hobbies', 'about'] }
 ];
 var BDM_HORO_KEYS = ['rashi', 'nakshatra', 'gotra', 'manglik', 'birthPlace', 'birthTime'];
-/* ============ Templates: 5 bold, vivid designs (single source for picker + sheet) ============ */
+/* ============ Templates: 8 bold, vivid designs (single source for picker + sheet) ============ */
 var BDM_TEMPLATES = [
   { id: 'royal', name: 'Royal Gold', emoji: '👑', desc: 'Deep maroon & antique gold — rich, classic and festive', colors: ['#7f1d2d', '#d4a017', '#fdf3d8'], grad: ['#7f1d2d', '#a31621'], frame: 'rect' },
   { id: 'green', name: 'Islamic Green', emoji: '☪', desc: 'Vivid emerald & gold, with a ﷽ header', colors: ['#046a38', '#d4a017', '#e8f8ee'], grad: ['#046a38', '#0aa655'], frame: 'rect' },
   { id: 'rose', name: 'Rose Pink', emoji: '🌹', desc: 'Bold berry & magenta — bright and joyful', colors: ['#c2185b', '#e91e63', '#fdeef4'], grad: ['#c2185b', '#e91e63'], frame: 'rect' },
   { id: 'ocean', name: 'Ocean Blue', emoji: '🌊', desc: 'Deep sea blue & vivid teal — fresh and striking', colors: ['#01579b', '#00acc1', '#e3f4fb'], grad: ['#01579b', '#00acc1'], frame: 'rect' },
-  { id: 'purple', name: 'Royal Purple', emoji: '💜', desc: 'Rich royal violet — regal and eye-catching', colors: ['#5e35b1', '#9575cd', '#f1eafd'], grad: ['#5e35b1', '#9575cd'], frame: 'rect' }
+  { id: 'purple', name: 'Royal Purple', emoji: '💜', desc: 'Rich royal violet — regal and eye-catching', colors: ['#5e35b1', '#9575cd', '#f1eafd'], grad: ['#5e35b1', '#9575cd'], frame: 'rect' },
+  { id: 'arch', name: 'Islamic Arch', emoji: '🕌', desc: 'Deep emerald & gold with an arched header — traditional Islamic style', colors: ['#065f46', '#d4a017', '#e7f4ec'], grad: ['#065f46', '#0d9668'], frame: 'rect' },
+  { id: 'floral', name: 'Floral Blush', emoji: '🌸', desc: 'Soft pink & rose — gentle, elegant and pretty', colors: ['#d6336c', '#f783ac', '#fff0f3'], grad: ['#d6336c', '#f06595'], frame: 'rect' },
+  { id: 'ivory', name: 'Classic Ivory', emoji: '🏛', desc: 'Ivory & charcoal with gold trim — minimal and formal', colors: ['#343a40', '#c9a227', '#fffdf5'], grad: ['#343a40', '#5a6268'], frame: 'rect' }
 ];
 function bdmValidTpl(id) {
   for (var i = 0; i < BDM_TEMPLATES.length; i++) if (BDM_TEMPLATES[i].id === id) return id;
@@ -376,6 +425,7 @@ function bdmBuildModel(state, lang) {
   var L = BDM_LABELS[lang] || BDM_LABELS.en;
   var sections = [];
   BDM_SECTIONS.forEach(function (sec) {
+    if (sec.id === 'contact' && state.hideContact) return; /* hidden for group sharing - the data stays in the form */
     var rows = [];
     sec.keys.forEach(function (key) {
       var value = '';
@@ -445,7 +495,7 @@ function bdmResetPhotoSettings(state) {
   state.photoPosY = BDM_PHOTO_DEFAULTS.posY;
 }
 /* ============ App state + rendering (browser only) ============ */
-var bdmState = { lang: 'en', tpl: 'royal', photo: null, photoZoom: BDM_PHOTO_DEFAULTS.zoom, photoPosY: BDM_PHOTO_DEFAULTS.posY };
+var bdmState = { lang: 'en', tpl: 'royal', photo: null, photoZoom: BDM_PHOTO_DEFAULTS.zoom, photoPosY: BDM_PHOTO_DEFAULTS.posY, bismillah: true, hideContact: false };
 /* ============ Draft autosave (local only, never leaves the device) ============ */
 var BDM_DRAFT_KEY = 'bdm-draft-v1';
 function bdmDraftStore() { try { return (typeof localStorage !== 'undefined') ? localStorage : null; } catch (e) { return null; } }
@@ -480,8 +530,10 @@ function bdmSheetHtml(state, lang) {
   var model = bdmBuildModel(state, lang);
   var ur = lang === 'ur';
   var h = '';
+  var bis = state.bismillah !== false; /* Bismillah defaults ON, including states/drafts without the key */
   if (state.tpl === 'green') h += '<div class="bdm-band"></div>';
-  h += '<div class="bdm-head">';
+  if (bis) h += '<div class="bdm-bismillah-line">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
+  h += '<div class="bdm-head' + (bis ? ' bdm-head-after' : '') + '">';
   h += '<div class="bdm-head-main">';
   h += '<div class="bdm-bismillah">﷽</div>';
   h += '<div class="bdm-title">' + bdmEsc(model.title) + '</div>';
@@ -598,6 +650,16 @@ function bdmInit() {
   document.getElementById('bdmHoroToggle').addEventListener('change', function (e) {
     document.getElementById('bdmHoroFields').style.display = e.target.checked ? '' : 'none';
   });
+  /* Display toggles — Bismillah (default on) and Hide contact (default off).
+     Both live on bdmState, so the draft autosave packs them with the fields. */
+  document.getElementById('bdmBismillahToggle').addEventListener('change', function (e) {
+    bdmState.bismillah = e.target.checked;
+    bdmRender(); bdmDraftSave(bdmState);
+  });
+  document.getElementById('bdmHideContactToggle').addEventListener('change', function (e) {
+    bdmState.hideContact = e.target.checked;
+    bdmRender(); bdmDraftSave(bdmState);
+  });
   /* Photo */
   var bdmAdjEl = document.getElementById('bdmPhotoAdj');
   var bdmZoomEl = document.getElementById('bdmPhotoZoom');
@@ -654,6 +716,11 @@ function bdmInit() {
   document.getElementById('bdmClear').addEventListener('click', function () {
     if (!window.confirm('Clear all fields? This cannot be undone.')) return;
     form.reset();
+    /* Display toggles on clear: Bismillah keeps the user's current choice
+       (form.reset would snap it back to the HTML default), Hide contact resets to off. */
+    document.getElementById('bdmBismillahToggle').checked = bdmState.bismillah !== false;
+    document.getElementById('bdmHideContactToggle').checked = false;
+    bdmState.hideContact = false;
     document.getElementById('bdmPhotoRemove').click();
     var rel = form.querySelector('[data-key="religion"]');
     if (rel) rel.value = 'Islam';
@@ -677,6 +744,31 @@ function bdmInit() {
       bdmStatus('Image download failed in this browser. Please use Print / Save PDF instead.', true);
     });
   });
+  /* JPG download — same capture as PNG, exported as JPEG. The canvas is
+     filled with the sheet's own background colour first, so nothing turns
+     black the way transparent pixels would in a JPEG. */
+  document.getElementById('bdmJpg').addEventListener('click', function () {
+    if (typeof window.html2canvas === 'undefined') {
+      bdmStatus('The image library could not be loaded (check your internet connection). Opening Print instead — choose "Save as PDF" there.', true);
+      window.print();
+      return;
+    }
+    bdmStatus('Preparing your image…');
+    var bg = '#ffffff';
+    try {
+      var cs = window.getComputedStyle(sheet).backgroundColor;
+      if (cs && cs !== 'transparent' && cs !== 'rgba(0, 0, 0, 0)') bg = cs;
+    } catch (e) {}
+    window.html2canvas(sheet, { scale: 3, useCORS: true, backgroundColor: bg }).then(function (canvas) {
+      var a = document.createElement('a');
+      a.download = 'marriage-biodata.jpg';
+      a.href = canvas.toDataURL('image/jpeg', 0.92);
+      a.click();
+      bdmStatus('JPG downloaded — ready to share on WhatsApp.');
+    }).catch(function () {
+      bdmStatus('Image download failed in this browser. Please use Print / Save PDF instead.', true);
+    });
+  });
   /* Print */
   document.getElementById('bdmPrint').addEventListener('click', function () { window.print(); });
   /* Restore a saved draft (text only - a photo is never stored). */
@@ -691,6 +783,14 @@ function bdmInit() {
       bdmState.lang = 'ur';
       document.getElementById('bdmLangUr').classList.add('on');
       document.getElementById('bdmLangEn').classList.remove('on');
+    }
+    if (draft.fields.bismillah != null) {
+      bdmState.bismillah = !!draft.fields.bismillah;
+      document.getElementById('bdmBismillahToggle').checked = bdmState.bismillah;
+    }
+    if (draft.fields.hideContact != null) {
+      bdmState.hideContact = !!draft.fields.hideContact;
+      document.getElementById('bdmHideContactToggle').checked = bdmState.hideContact;
     }
     fillForm(draft.fields);
     bdmStatus('Your last draft was restored - your photo needs adding again.');
