@@ -26,6 +26,8 @@
 .bdm-seg button{border:0;background:#fff;padding:8px 12px;cursor:pointer;font-size:.88rem;font-weight:600;color:#4b5563}
 .bdm-seg button.on{background:#7c2d12;color:#fff}
 .bdm-tplbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.bdm-tplselect{display:none;width:100%;padding:10px 12px;border:1px solid #d6cfc0;border-radius:8px;font-size:.95rem;font-family:inherit;background:#fff;color:#1f2937;margin-bottom:14px}
+@media(max-width:900px){.bdm-tplbar{display:none}.bdm-tplselect{display:block}}
 .bdm-tplcard{position:relative;text-align:left;border:2px solid #d6cfc0;background:#fff;border-radius:12px;padding:10px 12px 12px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:6px}
 .bdm-tplcard-banner{display:block;height:30px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.10)}
 .bdm-tplcard:hover{border-color:#b45309;filter:brightness(1.02)}
@@ -184,6 +186,7 @@
     <button type="button" class="bdm-btn sec" id="bdmPrint">🖨 Print / Save PDF</button>
     <button type="button" class="bdm-btn wa" id="bdmWhatsApp">💬 Share on WhatsApp</button>
   </div>
+  <select class="bdm-tplselect" id="bdmTplSelect" aria-label="Select template"><option value="">Select template</option></select>
   <div class="bdm-tplbar" id="bdmTplBar" role="group" aria-label="Choose a biodata template"></div>
   <div class="bdm-layout">
     <form class="bdm-panel" id="bdmForm" autocomplete="off">
@@ -637,14 +640,34 @@ function bdmInit() {
   /* Templates — visual picker cards, rendered from BDM_TEMPLATES */
   var tplBar = document.getElementById('bdmTplBar');
   tplBar.innerHTML = bdmTplCardsHtml(bdmState.tpl);
+  /* Mobile template dropdown: same list as the cards, built from
+     BDM_TEMPLATES so the two can never drift. Shows "Select template"
+     until the visitor picks one (or a draft restores their choice). */
+  var tplSelect = document.getElementById('bdmTplSelect');
+  tplSelect.innerHTML = '<option value="">Select template</option>' + BDM_TEMPLATES.map(function (t) {
+    return '<option value="' + t.id + '">' + t.name + '</option>';
+  }).join('');
+  var tplChosen = false;
+  function syncTplSelect() { tplSelect.value = tplChosen ? bdmState.tpl : ''; }
+  tplSelect.addEventListener('change', function () {
+    if (!tplSelect.value) return;
+    tplChosen = true;
+    bdmState.tpl = bdmValidTpl(tplSelect.value);
+    sheet.className = 'bdm-sheet tpl-' + bdmState.tpl;
+    markTplCards();
+    bdmRender();
+    bdmDraftSave(bdmState);
+  });
   function markTplCards() {
     tplBar.querySelectorAll('.bdm-tplcard').forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-tpl') === bdmState.tpl);
     });
+    syncTplSelect();
   }
   tplBar.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-tpl]');
     if (!btn) return;
+    tplChosen = true;
     bdmState.tpl = bdmValidTpl(btn.getAttribute('data-tpl'));
     sheet.className = 'bdm-sheet tpl-' + bdmState.tpl;
     markTplCards();
@@ -839,6 +862,7 @@ function bdmInit() {
   var draft = bdmDraftLoad();
   if (draft && bdmDraftHasContent(draft)) {
     if (draft.tpl) {
+      tplChosen = true;
       bdmState.tpl = bdmValidTpl(draft.tpl); /* older drafts may name a retired template */
       sheet.className = 'bdm-sheet tpl-' + bdmState.tpl;
       markTplCards();
