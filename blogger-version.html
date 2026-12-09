@@ -1,7 +1,7 @@
 <!-- Marriage Biodata Maker — Blogger fragment (form + preview + script).
      Paste into a Blogger Page (HTML view) or an HTML/JavaScript gadget.
      100% client-side: no server, no sign-up, no watermark, data never leaves the device. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://iqrabibi0809-oss.github.io/biodata-maker/html2canvas.min.js"></script>
 <style>
 .bdm-root{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;color:#1f2937}
 .bdm-root *{box-sizing:border-box}
@@ -605,6 +605,102 @@ function bdmStatus(msg, isErr) {
   var el = document.getElementById('bdmStatus');
   if (el) { el.textContent = msg || ''; el.className = 'bdm-status' + (isErr ? ' err' : ''); }
 }
+/* Image-download plumbing (v9 fix). Two defences against the failures
+   phones hit in the wild:
+   1. The html2canvas library is loaded from this tool's own host first and
+      the public CDN second - and if neither static load worked, clicking a
+      download button retries loading both, in order, before giving up.
+   2. The capture scale adapts to the sheet size and steps DOWN on failure:
+      a fixed scale of 3 makes a canvas many phones refuse (too many
+      pixels), which is why downloads could fail on phones while working on
+      desktop. Saving goes through toBlob + an object URL instead of a giant
+      base64 data URL, which is far gentler on phone memory. */
+var BDM_LIB_URLS = [
+  'https://iqrabibi0809-oss.github.io/biodata-maker/html2canvas.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
+];
+function bdmEnsureLib(done) {
+  if (typeof window.html2canvas !== 'undefined') { done(true); return; }
+  var i = 0;
+  (function next() {
+    if (typeof window.html2canvas !== 'undefined') { done(true); return; }
+    if (i >= BDM_LIB_URLS.length) { done(false); return; }
+    var s = document.createElement('script');
+    s.src = BDM_LIB_URLS[i]; i++;
+    s.onload = function () { if (typeof window.html2canvas !== 'undefined') done(true); else next(); };
+    s.onerror = function () { next(); };
+    document.head.appendChild(s);
+  })();
+}
+function bdmPickScale(w, h, first) {
+  if (!w || !h) return first;
+  var MAX_PIXELS = 8000000, MAX_SIDE = 4096;
+  var s = Math.min(first, Math.sqrt(MAX_PIXELS / (w * h)), MAX_SIDE / w, MAX_SIDE / h);
+  s = Math.floor(s * 100) / 100;
+  return s < 1 ? 1 : s;
+}
+function bdmScaleLadder(w, h) {
+  var ladder = [], first = bdmPickScale(w, h, 3);
+  [first, 2, 1.5, 1.25, 1].forEach(function (v) {
+    if (v <= first + 0.001 && ladder.indexOf(v) < 0) ladder.push(v);
+  });
+  return ladder;
+}
+function bdmSheetBg(sheet) {
+  var bg = '#ffffff';
+  try {
+    var cs = window.getComputedStyle(sheet).backgroundColor;
+    if (cs && cs !== 'transparent' && cs !== 'rgba(0, 0, 0, 0)') bg = cs;
+  } catch (e) {}
+  return bg;
+}
+function bdmSaveCanvas(canvas, format) {
+  var isJpg = format === 'jpeg';
+  var name = isJpg ? 'marriage-biodata.jpg' : 'marriage-biodata.png';
+  var mime = isJpg ? 'image/jpeg' : 'image/png';
+  function viaDataUrl() {
+    var a = document.createElement('a');
+    a.download = name;
+    a.href = canvas.toDataURL(mime, 0.92);
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  if (canvas.toBlob) {
+    canvas.toBlob(function (blob) {
+      if (!blob) { viaDataUrl(); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.download = name;
+      a.href = url;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }, mime, 0.92);
+  } else { viaDataUrl(); }
+}
+function bdmCaptureImage(sheet, format) {
+  var isJpg = format === 'jpeg';
+  bdmStatus('Preparing your image\u2026');
+  bdmEnsureLib(function (okLib) {
+    if (!okLib) {
+      bdmStatus('The image library could not be loaded (check your internet connection). Opening Print instead - choose "Save as PDF" there.', true);
+      window.print();
+      return;
+    }
+    var bg = isJpg ? bdmSheetBg(sheet) : null;
+    var ladder = bdmScaleLadder(sheet.offsetWidth, sheet.offsetHeight);
+    var i = 0;
+    (function attempt() {
+      window.html2canvas(sheet, { scale: ladder[i], useCORS: true, backgroundColor: bg }).then(function (canvas) {
+        bdmSaveCanvas(canvas, format);
+        bdmStatus(isJpg ? 'JPG downloaded - ready to share on WhatsApp.' : 'PNG downloaded - ready to share on WhatsApp.');
+      }).catch(function () {
+        i++;
+        if (i < ladder.length) { bdmStatus('That size was too big for this device - retrying smaller\u2026'); attempt(); }
+        else bdmStatus('Image download failed in this browser. Please use Print / Save PDF instead.', true);
+      });
+    })();
+  });
+}
+
 function bdmInit() {
   var root = document.getElementById('bdmRoot');
   if (!root) return;
@@ -779,48 +875,11 @@ function bdmInit() {
     syncFromForm(); bdmRender(); bdmDraftClear(); bdmStatus('Cleared.');
   });
   /* PNG download */
-  document.getElementById('bdmPng').addEventListener('click', function () {
-    if (typeof window.html2canvas === 'undefined') {
-      bdmStatus('The image library could not be loaded (check your internet connection). Opening Print instead — choose "Save as PDF" there.', true);
-      window.print();
-      return;
-    }
-    bdmStatus('Preparing your image…');
-    window.html2canvas(sheet, { scale: 3, useCORS: true, backgroundColor: null }).then(function (canvas) {
-      var a = document.createElement('a');
-      a.download = 'marriage-biodata.png';
-      a.href = canvas.toDataURL('image/png');
-      a.click();
-      bdmStatus('PNG downloaded — ready to share on WhatsApp.');
-    }).catch(function () {
-      bdmStatus('Image download failed in this browser. Please use Print / Save PDF instead.', true);
-    });
-  });
-  /* JPG download — same capture as PNG, exported as JPEG. The canvas is
-     filled with the sheet's own background colour first, so nothing turns
-     black the way transparent pixels would in a JPEG. */
-  document.getElementById('bdmJpg').addEventListener('click', function () {
-    if (typeof window.html2canvas === 'undefined') {
-      bdmStatus('The image library could not be loaded (check your internet connection). Opening Print instead — choose "Save as PDF" there.', true);
-      window.print();
-      return;
-    }
-    bdmStatus('Preparing your image…');
-    var bg = '#ffffff';
-    try {
-      var cs = window.getComputedStyle(sheet).backgroundColor;
-      if (cs && cs !== 'transparent' && cs !== 'rgba(0, 0, 0, 0)') bg = cs;
-    } catch (e) {}
-    window.html2canvas(sheet, { scale: 3, useCORS: true, backgroundColor: bg }).then(function (canvas) {
-      var a = document.createElement('a');
-      a.download = 'marriage-biodata.jpg';
-      a.href = canvas.toDataURL('image/jpeg', 0.92);
-      a.click();
-      bdmStatus('JPG downloaded — ready to share on WhatsApp.');
-    }).catch(function () {
-      bdmStatus('Image download failed in this browser. Please use Print / Save PDF instead.', true);
-    });
-  });
+  document.getElementById('bdmPng').addEventListener('click', function () { bdmCaptureImage(sheet, 'png'); });
+  /* JPG download - same capture as PNG, exported as JPEG over the sheet's
+     own background colour, so nothing turns black the way transparent
+     pixels would in a JPEG. */
+  document.getElementById('bdmJpg').addEventListener('click', function () { bdmCaptureImage(sheet, 'jpeg'); });
   /* Print */
   document.getElementById('bdmPrint').addEventListener('click', function () { window.print(); });
   /* WhatsApp share: share the created PNG image itself where the browser
@@ -836,7 +895,7 @@ function bdmInit() {
     function textShare() { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); }
     if (emptyForm || typeof window.html2canvas === 'undefined') { textShare(); return; }
     bdmStatus('Preparing your biodata image for sharing\u2026');
-    window.html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: null }).then(function (canvas) {
+    window.html2canvas(sheet, { scale: bdmPickScale(sheet.offsetWidth, sheet.offsetHeight, 2), useCORS: true, backgroundColor: null }).then(function (canvas) {
       if (!canvas.toBlob) { textShare(); return; }
       canvas.toBlob(function (blob) {
         if (!blob) { textShare(); return; }
