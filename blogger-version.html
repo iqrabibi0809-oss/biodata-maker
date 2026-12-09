@@ -19,7 +19,7 @@
 .bdm-field input:focus,.bdm-field select:focus,.bdm-field textarea:focus{outline:2px solid #b4530955;border-color:#b45309}
 .bdm-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
 .bdm-btn{border:1px solid #b45309;background:#b45309;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:.9rem;font-weight:600}
-.bdm-btn.sec{background:#fff;color:#7c2d12}
+.bdm-btn.sec{background:#fff;color:#7c2d12}, .bdm-btn.wa{background:#25d366;border-color:#1eb856;color:#fff}
 .bdm-btn.ghost{background:#fff;color:#4b5563;border-color:#d6cfc0}
 .bdm-btn:hover{filter:brightness(1.07)}
 .bdm-seg{display:inline-flex;border:1px solid #d6cfc0;border-radius:8px;overflow:hidden}
@@ -182,6 +182,7 @@
     <button type="button" class="bdm-btn" id="bdmPng">⬇ Download PNG</button>
     <button type="button" class="bdm-btn sec" id="bdmJpg">⬇ Download JPG</button>
     <button type="button" class="bdm-btn sec" id="bdmPrint">🖨 Print / Save PDF</button>
+    <button type="button" class="bdm-btn wa" id="bdmWhatsApp">💬 Share on WhatsApp</button>
   </div>
   <div class="bdm-tplbar" id="bdmTplBar" role="group" aria-label="Choose a biodata template"></div>
   <div class="bdm-layout">
@@ -450,6 +451,23 @@ function bdmBuildModel(state, lang) {
     emptyNote: L.emptyNote,
     isEmpty: sections.length === 0 && !(state.name || '').trim()
   };
+}
+/* WhatsApp share text: built from the same model as the preview, so empty
+   fields are skipped and the contact section is already omitted when the
+   hide-contact toggle is on. Ends with the site link. */
+function bdmWhatsAppText(state) {
+  var model = bdmBuildModel(state, state.lang || 'en');
+  var lines = ['*MARRIAGE BIODATA*'];
+  if (model.name) lines.push('*Name:* ' + model.name);
+  if (model.biodataFor) lines.push(model.biodataFor);
+  model.sections.forEach(function (sec) {
+    lines.push('');
+    lines.push('*' + sec.title + '*');
+    sec.rows.forEach(function (r) { lines.push(r.label + ': ' + r.value); });
+  });
+  lines.push('');
+  lines.push('Create your free biodata: https://rishtabiodata.blogspot.com/');
+  return lines.join('\n');
 }
 var BDM_SAMPLE = {
   name: 'Ahmed Raza (Sample)', gender: 'Son', dob: '1998-05-14', height: '5 ft 9 in', weight: '70 kg',
@@ -781,6 +799,18 @@ function bdmInit() {
   });
   /* Print */
   document.getElementById('bdmPrint').addEventListener('click', function () { window.print(); });
+  /* WhatsApp share: opens WhatsApp with the biodata as a text message
+     (WhatsApp links cannot attach the PNG - the text carries the details,
+     and the site link travels with it). */
+  document.getElementById('bdmWhatsApp').addEventListener('click', function () {
+    var text;
+    if (bdmBuildModel(bdmState, bdmState.lang).isEmpty) {
+      text = 'Create a beautiful marriage biodata online - free, no sign-up: https://rishtabiodata.blogspot.com/';
+    } else {
+      text = bdmWhatsAppText(bdmState);
+    }
+    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+  });
   /* Restore a saved draft (text only - a photo is never stored). */
   var draft = bdmDraftLoad();
   if (draft && bdmDraftHasContent(draft)) {
