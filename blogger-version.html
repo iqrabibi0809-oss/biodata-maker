@@ -713,8 +713,18 @@ function bdmInit() {
     fillForm(BDM_SAMPLE);
     bdmStatus('Sample data filled — replace it with your own details. The sample is fictional.');
   });
-  document.getElementById('bdmClear').addEventListener('click', function () {
-    if (!window.confirm('Clear all fields? This cannot be undone.')) return;
+  var bdmClearBtn = document.getElementById('bdmClear');
+  var bdmClearArmed = false, bdmClearTimer = null;
+  bdmClearBtn.addEventListener('click', function () {
+    if (!bdmClearArmed) {
+      /* Two-tap confirm: window.confirm() is silently blocked in some
+         in-app browsers (WhatsApp/Facebook), which made Clear look dead. */
+      bdmClearArmed = true;
+      bdmClearBtn.textContent = 'Tap again to confirm clear';
+      bdmClearTimer = setTimeout(function () { bdmClearArmed = false; bdmClearBtn.textContent = 'Clear all'; }, 3500);
+      return;
+    }
+    clearTimeout(bdmClearTimer); bdmClearArmed = false; bdmClearBtn.textContent = 'Clear all';
     form.reset();
     /* Display toggles on clear: Bismillah keeps the user's current choice
        (form.reset would snap it back to the HTML default), Hide contact resets to off. */
