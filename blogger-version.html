@@ -799,17 +799,42 @@ function bdmInit() {
   });
   /* Print */
   document.getElementById('bdmPrint').addEventListener('click', function () { window.print(); });
-  /* WhatsApp share: opens WhatsApp with the biodata as a text message
-     (WhatsApp links cannot attach the PNG - the text carries the details,
-     and the site link travels with it). */
+  /* WhatsApp share: share the created PNG image itself where the browser
+     supports file sharing (navigator.share with files - phones do; the
+     visitor picks WhatsApp in the share sheet and the image is attached).
+     wa.me links cannot carry a file, so elsewhere the PNG is downloaded
+     for manual attaching and the text share opens alongside. */
   document.getElementById('bdmWhatsApp').addEventListener('click', function () {
-    var text;
-    if (bdmBuildModel(bdmState, bdmState.lang).isEmpty) {
-      text = 'Create a beautiful marriage biodata online - free, no sign-up: https://rishtabiodata.blogspot.com/';
-    } else {
-      text = bdmWhatsAppText(bdmState);
-    }
-    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+    var emptyForm = bdmBuildModel(bdmState, bdmState.lang).isEmpty;
+    var text = emptyForm
+      ? 'Create a beautiful marriage biodata online - free, no sign-up: https://rishtabiodata.blogspot.com/'
+      : bdmWhatsAppText(bdmState);
+    function textShare() { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); }
+    if (emptyForm || typeof window.html2canvas === 'undefined' ||
+        typeof navigator === 'undefined' || !navigator.canShare || !navigator.share) { textShare(); return; }
+    bdmStatus('Preparing your biodata image for sharing\u2026');
+    window.html2canvas(sheet, { scale: 2, useCORS: true, backgroundColor: null }).then(function (canvas) {
+      if (!canvas.toBlob) { textShare(); return; }
+      canvas.toBlob(function (blob) {
+        if (!blob) { textShare(); return; }
+        var file = new File([blob], 'marriage-biodata.png', { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'Marriage Biodata', text: text }).then(function () {
+            bdmStatus('Image shared.');
+          }).catch(function (err) {
+            if (err && err.name === 'AbortError') { bdmStatus('Sharing cancelled.'); return; }
+            textShare();
+          });
+        } else {
+          var a = document.createElement('a');
+          a.download = 'marriage-biodata.png';
+          a.href = canvas.toDataURL('image/png');
+          a.click();
+          bdmStatus('This browser cannot share the image directly, so the PNG was downloaded - attach it in the WhatsApp chat that opens.');
+          setTimeout(textShare, 900);
+        }
+      }, 'image/png');
+    }).catch(function () { textShare(); });
   });
   /* Restore a saved draft (text only - a photo is never stored). */
   var draft = bdmDraftLoad();
