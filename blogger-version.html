@@ -685,9 +685,16 @@ function bdmPickScale(w, h, first) {
   s = Math.floor(s * 100) / 100;
   return s < 1 ? 1 : s;
 }
+function bdmHdScale(w) {
+  if (!w) return 3;
+  var s = 2000 / w;
+  if (s > 8) s = 8;
+  if (s < 2) s = 2;
+  return Math.floor(s * 100) / 100;
+}
 function bdmScaleLadder(w, h) {
-  var ladder = [], first = bdmPickScale(w, h, 3);
-  [first, 2, 1.5, 1.25, 1].forEach(function (v) {
+  var ladder = [], first = bdmHdScale(w);
+  [first, 5, 4, 3, 2, 1.5, 1].forEach(function (v) {
     if (v <= first + 0.001 && ladder.indexOf(v) < 0) ladder.push(v);
   });
   return ladder;
@@ -973,7 +980,7 @@ function bdmInit() {
     function textShare() { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); }
     if (emptyForm || typeof window.html2canvas === 'undefined') { textShare(); return; }
     bdmStatus('Preparing your biodata image for sharing\u2026');
-    window.html2canvas(sheet, { scale: bdmPickScale(sheet.offsetWidth, sheet.offsetHeight, 2), useCORS: true, backgroundColor: null }).then(function (canvas) {
+    window.html2canvas(sheet, { scale: Math.min(bdmHdScale(sheet.offsetWidth), 4), useCORS: true, backgroundColor: null }).then(function (canvas) {
       canvas = bdmFitToA4(canvas, '#ffffff');
       if (!canvas.toBlob) { textShare(); return; }
       canvas.toBlob(function (blob) {
