@@ -54,52 +54,52 @@
 .bdm-preview-wrap{position:sticky;top:12px;container-type:inline-size}
 @media(max-width:900px){.bdm-preview-wrap{position:static}}
 /* ===== The A4 sheet ===== */
-.bdm-sheet{width:100%;min-height:141.43cqw;background:#fff;margin:0 auto;padding:30px 34px;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.14);print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.bdm-sheet .bdm-head{display:flex;align-items:flex-start;gap:18px;margin:-30px -34px 16px;padding:24px 34px 20px;position:relative}
+.bdm-sheet{width:100%;min-height:141.43cqw;background:#fff;margin:0 auto;padding:3.778cqw 4.282cqw;position:relative;box-shadow:0 4px 24px rgba(0,0,0,.14);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.bdm-sheet .bdm-head{display:flex;align-items:flex-start;gap:2.267cqw;margin:-3.778cqw -4.282cqw 2.015cqw;padding:3.023cqw 4.282cqw 2.519cqw;position:relative}
 .bdm-sheet .bdm-head-main{flex:1 1 auto;min-width:0;text-align:center}
-.bdm-sheet .bdm-bismillah{font-size:1.5rem;line-height:1.4;display:none}
-.bdm-sheet .bdm-bismillah-line{text-align:center;font-size:1.3rem;font-weight:700;line-height:1.6;margin:-14px 0 10px;color:#7f1d2d}
+.bdm-sheet .bdm-bismillah{font-size:3.023cqw;line-height:1.4;display:none}
+.bdm-sheet .bdm-bismillah-line{text-align:center;font-size:2.62cqw;font-weight:700;line-height:1.6;margin:-1.763cqw 0 1.259cqw;color:#7f1d2d}
 .bdm-sheet .bdm-head-after{margin-top:0}
-.bdm-sheet .bdm-title{font-size:1.45rem;letter-spacing:3px;font-weight:700;margin:2px 0}
-.bdm-sheet .bdm-for{font-size:.9rem;letter-spacing:1px;text-transform:uppercase;opacity:.75}
-.bdm-sheet .bdm-name{font-size:1.7rem;font-weight:700;margin:8px 0 2px;line-height:1.2}
-.bdm-sheet .bdm-photo-frame{position:relative;flex:0 0 auto;width:112px;aspect-ratio:7/9;overflow:hidden;background:#eef1f4}
+.bdm-sheet .bdm-title{font-size:2.922cqw;letter-spacing:3px;font-weight:700;margin:0.252cqw 0}
+.bdm-sheet .bdm-for{font-size:1.814cqw;letter-spacing:1px;text-transform:uppercase;opacity:.75}
+.bdm-sheet .bdm-name{font-size:3.426cqw;font-weight:700;margin:1.008cqw 0 0.252cqw;line-height:1.2}
+.bdm-sheet .bdm-photo-frame{position:relative;flex:0 0 auto;width:14.106cqw;aspect-ratio:7/9;overflow:hidden;background:#eef1f4}
 .bdm-sheet .bdm-photo{position:absolute;display:block;object-fit:cover;object-position:50% 50%}
-@media(max-width:560px){.bdm-sheet .bdm-head{flex-direction:column;align-items:center;gap:10px}.bdm-sheet .bdm-photo-frame{order:-1}}
-.bdm-sheet .bdm-secT{font-size:1.02rem;font-weight:700;margin:14px 0 6px;padding:4px 10px}
+@media(max-width:560px){.bdm-sheet .bdm-head{flex-direction:column;align-items:center;gap:1.259cqw}.bdm-sheet .bdm-photo-frame{order:-1}}
+.bdm-sheet .bdm-secT{font-size:2.055cqw;font-weight:700;margin:1.763cqw 0 0.756cqw;padding:0.504cqw 1.259cqw}
 .bdm-sheet table{width:100%;border-collapse:collapse}
-.bdm-sheet td{padding:3.5px 6px;vertical-align:top;font-size:.92rem}
+.bdm-sheet td{padding:0.441cqw 0.756cqw;vertical-align:top;font-size:1.854cqw}
 .bdm-sheet td.k{width:36%;font-weight:600}
-.bdm-sheet td.k.ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;text-align:right;direction:rtl;font-weight:400;font-size:.95rem;line-height:1.9}
-.bdm-sheet .bdm-empty-note{text-align:center;color:#9ca3af;padding:60px 20px;font-size:1rem}
-.bdm-sheet .bdm-about-label{font-weight:700;font-size:.92rem;margin:8px 0 2px}
+.bdm-sheet td.k.ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;text-align:right;direction:rtl;font-weight:400;font-size:1.914cqw;line-height:1.9}
+.bdm-sheet .bdm-empty-note{text-align:center;color:#9ca3af;padding:7.557cqw 2.519cqw;font-size:2.015cqw}
+.bdm-sheet .bdm-about-label{font-weight:700;font-size:1.854cqw;margin:1.008cqw 0 0.252cqw}
 .bdm-sheet .bdm-about-label.ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;text-align:right;direction:rtl;font-weight:400;line-height:1.9}
-.bdm-sheet .bdm-about-text{margin:0 0 4px;font-size:.92rem;line-height:1.6;padding:0 6px}
+.bdm-sheet .bdm-about-text{margin:0 0 0.504cqw;font-size:1.854cqw;line-height:1.6;padding:0 0.756cqw}
 /* One-page A4 fit: when the details run long, the sheet tightens its
    spacing in steps so everything stays on a single A4 page instead of
    growing into a long strip. bdmApplyFit() picks the step after render. */
-.bdm-sheet.fit1 td{font-size:.86rem;padding:2.6px 6px}
-.bdm-sheet.fit1 td.k.ur{font-size:.92rem;line-height:1.8}
-.bdm-sheet.fit1 .bdm-secT{font-size:.97rem;margin:10px 0 5px}
-.bdm-sheet.fit1 .bdm-about-text{font-size:.87rem;line-height:1.5}
-.bdm-sheet.fit1 .bdm-name{font-size:1.55rem}
-.bdm-sheet.fit1 .bdm-title{font-size:1.32rem}
-.bdm-sheet.fit2 td{font-size:.8rem;padding:1.9px 5px}
-.bdm-sheet.fit2 td.k.ur{font-size:.88rem;line-height:1.75}
-.bdm-sheet.fit2 .bdm-secT{font-size:.92rem;margin:8px 0 4px}
-.bdm-sheet.fit2 .bdm-about-text{font-size:.82rem;line-height:1.42}
-.bdm-sheet.fit2 .bdm-name{font-size:1.42rem}
-.bdm-sheet.fit2 .bdm-title{font-size:1.2rem}
-.bdm-sheet.fit2 .bdm-photo-frame{width:96px}
-.bdm-sheet.fit3 td{font-size:.75rem;padding:1.3px 5px}
-.bdm-sheet.fit3 td.k.ur{font-size:.82rem;line-height:1.6}
-.bdm-sheet.fit3 .bdm-secT{font-size:.87rem;margin:6px 0 3px;padding:3px 8px}
-.bdm-sheet.fit3 .bdm-about-text{font-size:.78rem;line-height:1.35}
-.bdm-sheet.fit3 .bdm-about-label{font-size:.8rem}
-.bdm-sheet.fit3 .bdm-name{font-size:1.3rem}
-.bdm-sheet.fit3 .bdm-title{font-size:1.1rem}
-.bdm-sheet.fit3 .bdm-photo-frame{width:86px}
-.bdm-sheet.fit3 .bdm-bismillah-line{font-size:1.1rem;margin:-10px 0 6px}
+.bdm-sheet.fit1 td{font-size:1.733cqw;padding:0.327cqw 0.756cqw}
+.bdm-sheet.fit1 td.k.ur{font-size:1.854cqw;line-height:1.8}
+.bdm-sheet.fit1 .bdm-secT{font-size:1.955cqw;margin:1.259cqw 0 0.63cqw}
+.bdm-sheet.fit1 .bdm-about-text{font-size:1.753cqw;line-height:1.5}
+.bdm-sheet.fit1 .bdm-name{font-size:3.123cqw}
+.bdm-sheet.fit1 .bdm-title{font-size:2.66cqw}
+.bdm-sheet.fit2 td{font-size:1.612cqw;padding:0.239cqw 0.63cqw}
+.bdm-sheet.fit2 td.k.ur{font-size:1.773cqw;line-height:1.75}
+.bdm-sheet.fit2 .bdm-secT{font-size:1.854cqw;margin:1.008cqw 0 0.504cqw}
+.bdm-sheet.fit2 .bdm-about-text{font-size:1.652cqw;line-height:1.42}
+.bdm-sheet.fit2 .bdm-name{font-size:2.861cqw}
+.bdm-sheet.fit2 .bdm-title{font-size:2.418cqw}
+.bdm-sheet.fit2 .bdm-photo-frame{width:12.091cqw}
+.bdm-sheet.fit3 td{font-size:1.511cqw;padding:0.164cqw 0.63cqw}
+.bdm-sheet.fit3 td.k.ur{font-size:1.652cqw;line-height:1.6}
+.bdm-sheet.fit3 .bdm-secT{font-size:1.753cqw;margin:0.756cqw 0 0.378cqw;padding:0.378cqw 1.008cqw}
+.bdm-sheet.fit3 .bdm-about-text{font-size:1.572cqw;line-height:1.35}
+.bdm-sheet.fit3 .bdm-about-label{font-size:1.612cqw}
+.bdm-sheet.fit3 .bdm-name{font-size:2.62cqw}
+.bdm-sheet.fit3 .bdm-title{font-size:2.217cqw}
+.bdm-sheet.fit3 .bdm-photo-frame{width:10.831cqw}
+.bdm-sheet.fit3 .bdm-bismillah-line{font-size:2.217cqw;margin:-1.259cqw 0 0.756cqw}
 
 /* Royal Gold — deep maroon & antique gold, festive classic */
 .bdm-sheet.tpl-royal{background:#fdf3d8;border:3px double #7f1d2d;font-family:Georgia,'Times New Roman',serif;color:#43302a;box-shadow:inset 0 0 0 6px #fdf3d8,inset 0 0 0 8px #d4a017,0 4px 24px rgba(0,0,0,.14)}
@@ -115,7 +115,7 @@
 .bdm-sheet.tpl-royal .bdm-bismillah-line{color:#7f1d2d}
 /* Islamic Green — vivid emerald & gold */
 .bdm-sheet.tpl-green{background:#e8f8ee;border:2px solid #046a38;color:#123524;box-shadow:inset 0 0 0 5px #e8f8ee,inset 0 0 0 7px #d4a017,0 4px 24px rgba(0,0,0,.14)}
-.bdm-sheet.tpl-green .bdm-band{height:12px;margin:-30px -34px 0;background:repeating-linear-gradient(45deg,#046a38 0 12px,#d4a017 12px 14px,#046a38 14px 26px)}
+.bdm-sheet.tpl-green .bdm-band{height:12px;margin:-3.778cqw -4.282cqw 0;background:repeating-linear-gradient(45deg,#046a38 0 12px,#d4a017 12px 14px,#046a38 14px 26px)}
 .bdm-sheet.tpl-green .bdm-head{background:linear-gradient(135deg,#046a38,#0aa655);border-bottom:3px solid #d4a017;margin-top:0}
 .bdm-sheet.tpl-green .bdm-bismillah{display:block;color:#ffe9a8;text-shadow:0 1px 3px rgba(0,0,0,.3)}
 .bdm-sheet.tpl-green .bdm-title{color:#fff;font-family:Georgia,serif;text-shadow:0 1px 3px rgba(0,0,0,.3)}
