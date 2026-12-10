@@ -103,6 +103,8 @@
 .bdm-sheet table{width:100%;border-collapse:collapse}
 .bdm-sheet td{padding:0.441cqw 0.756cqw;vertical-align:top;font-size:1.854cqw}
 .bdm-sheet td.k{width:36%;font-weight:600}
+.bdm-sheet table.pairs td.k{width:19%}
+.bdm-sheet table.pairs td.v{width:31%}
 .bdm-sheet td.k.ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;text-align:right;direction:rtl;font-weight:400;font-size:1.914cqw;line-height:1.9}
 .bdm-sheet .bdm-empty-note{text-align:center;color:#9ca3af;padding:7.557cqw 2.519cqw;font-size:2.015cqw}
 .bdm-sheet .bdm-about-label{font-weight:700;font-size:1.854cqw;margin:1.008cqw 0 0.252cqw}
@@ -673,6 +675,12 @@ function bdmEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;
    name/title block — space is reserved by the flex layout, so the photo
    never overlaps the name, title or first section, and with no photo the
    header simply spans the full width. */
+/* A row may share its line with the next row (two label:value pairs per
+   line, the classic biodata layout) when both are short. Long values keep
+   a full line to themselves. */
+function bdmIsShortRow(r) {
+  return !!(r && r.value && r.value.length <= 24 && r.label && r.label.length <= 22);
+}
 function bdmSheetHtml(state, lang) {
   var model = bdmBuildModel(state, lang);
   var ur = lang === 'ur';
@@ -700,11 +708,22 @@ function bdmSheetHtml(state, lang) {
       if (sec.id === 'extras' && r.key === 'about') aboutRow = r; else tableRows.push(r);
     });
     if (tableRows.length) {
-      h += '<table>';
-      tableRows.forEach(function (r) {
-        h += '<tr><td class="k' + (ur ? ' ur' : '') + '">' + bdmEsc(r.label) + '</td><td>' + bdmEsc(r.value) + '</td></tr>';
-      });
-      h += '</table>';
+      var paired = false;
+      var body = '';
+      var ri = 0;
+      while (ri < tableRows.length) {
+        var r1 = tableRows[ri];
+        var r2 = tableRows[ri + 1];
+        if (!ur && r2 && bdmIsShortRow(r1) && bdmIsShortRow(r2)) {
+          paired = true;
+          body += '<tr><td class="k">' + bdmEsc(r1.label) + '</td><td class="v">' + bdmEsc(r1.value) + '</td><td class="k">' + bdmEsc(r2.label) + '</td><td class="v">' + bdmEsc(r2.value) + '</td></tr>';
+          ri += 2;
+        } else {
+          body += '<tr><td class="k' + (ur ? ' ur' : '') + '">' + bdmEsc(r1.label) + '</td><td class="v" colspan="3">' + bdmEsc(r1.value) + '</td></tr>';
+          ri += 1;
+        }
+      }
+      h += '<table' + (paired ? ' class="pairs"' : '') + '>' + body + '</table>';
     }
     if (aboutRow) {
       h += '<div class="bdm-about-label' + (ur ? ' ur' : '') + '">' + bdmEsc(aboutRow.label) + '</div>';
