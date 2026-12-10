@@ -108,6 +108,32 @@
 .bdm-sheet .bdm-about-label{font-weight:700;font-size:.92rem;margin:8px 0 2px}
 .bdm-sheet .bdm-about-label.ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;text-align:right;direction:rtl;font-weight:400;line-height:1.9}
 .bdm-sheet .bdm-about-text{margin:0 0 4px;font-size:.92rem;line-height:1.6;padding:0 6px}
+/* One-page A4 fit: when the details run long, the sheet tightens its
+   spacing in steps so everything stays on a single A4 page instead of
+   growing into a long strip. bdmApplyFit() picks the step after render. */
+.bdm-sheet.fit1 td{font-size:.86rem;padding:2.6px 6px}
+.bdm-sheet.fit1 td.k.ur{font-size:.92rem;line-height:1.8}
+.bdm-sheet.fit1 .bdm-secT{font-size:.97rem;margin:10px 0 5px}
+.bdm-sheet.fit1 .bdm-about-text{font-size:.87rem;line-height:1.5}
+.bdm-sheet.fit1 .bdm-name{font-size:1.55rem}
+.bdm-sheet.fit1 .bdm-title{font-size:1.32rem}
+.bdm-sheet.fit2 td{font-size:.8rem;padding:1.9px 5px}
+.bdm-sheet.fit2 td.k.ur{font-size:.88rem;line-height:1.75}
+.bdm-sheet.fit2 .bdm-secT{font-size:.92rem;margin:8px 0 4px}
+.bdm-sheet.fit2 .bdm-about-text{font-size:.82rem;line-height:1.42}
+.bdm-sheet.fit2 .bdm-name{font-size:1.42rem}
+.bdm-sheet.fit2 .bdm-title{font-size:1.2rem}
+.bdm-sheet.fit2 .bdm-photo-frame{width:96px}
+.bdm-sheet.fit3 td{font-size:.75rem;padding:1.3px 5px}
+.bdm-sheet.fit3 td.k.ur{font-size:.82rem;line-height:1.6}
+.bdm-sheet.fit3 .bdm-secT{font-size:.87rem;margin:6px 0 3px;padding:3px 8px}
+.bdm-sheet.fit3 .bdm-about-text{font-size:.78rem;line-height:1.35}
+.bdm-sheet.fit3 .bdm-about-label{font-size:.8rem}
+.bdm-sheet.fit3 .bdm-name{font-size:1.3rem}
+.bdm-sheet.fit3 .bdm-title{font-size:1.1rem}
+.bdm-sheet.fit3 .bdm-photo-frame{width:86px}
+.bdm-sheet.fit3 .bdm-bismillah-line{font-size:1.1rem;margin:-10px 0 6px}
+
 /* Royal Gold — deep maroon & antique gold, festive classic */
 .bdm-sheet.tpl-royal{background:#fdf3d8;border:3px double #7f1d2d;font-family:Georgia,'Times New Roman',serif;color:#43302a;box-shadow:inset 0 0 0 6px #fdf3d8,inset 0 0 0 8px #d4a017,0 4px 24px rgba(0,0,0,.14)}
 .bdm-sheet.tpl-royal .bdm-head{background:linear-gradient(135deg,#7f1d2d,#a31621);border-bottom:3px solid #d4a017}
@@ -691,6 +717,7 @@ function bdmRender() {
   var sheet = document.getElementById('bdmSheet');
   if (!sheet) return;
   sheet.innerHTML = bdmSheetHtml(bdmState, bdmState.lang);
+  try { bdmApplyFit(sheet); } catch (e) {}
 }
 /* Read a chosen photo file into a data URL (FileReader injectable for tests). */
 function bdmReadPhotoFile(file, onDone) {
@@ -745,6 +772,38 @@ function bdmScaleLadder(w, h) {
   });
   return ladder;
 }
+function bdmA4NeedsFit(w, h) { return h > w * 1.41421 * 1.005; }
+function bdmFitToA4(canvas, bg) {
+  if (!canvas || !bdmA4NeedsFit(canvas.width, canvas.height)) return canvas;
+  var out = document.createElement('canvas');
+  out.width = canvas.width;
+  out.height = Math.round(canvas.width * 1.41421);
+  var ctx = out.getContext('2d');
+  ctx.fillStyle = bg || '#ffffff';
+  ctx.fillRect(0, 0, out.width, out.height);
+  var k = out.height / canvas.height;
+  var w = Math.round(canvas.width * k);
+  ctx.drawImage(canvas, Math.round((out.width - w) / 2), 0, w, out.height);
+  return out;
+}
+function bdmApplyFit(sheet) {
+  if (!sheet || !sheet.classList) return;
+  sheet.classList.remove('fit1'); sheet.classList.remove('fit2'); sheet.classList.remove('fit3');
+  var target = sheet.clientWidth * 1.4143;
+  if (!target) return;
+  var prev = sheet.style.minHeight;
+  sheet.style.minHeight = '0px';
+  var fits = sheet.scrollHeight <= target + 4;
+  if (!fits) {
+    var steps = ['fit1', 'fit2', 'fit3'];
+    for (var i = 0; i < steps.length && !fits; i++) {
+      sheet.classList.add(steps[i]);
+      if (i > 0) sheet.classList.remove(steps[i - 1]);
+      fits = sheet.scrollHeight <= target + 4;
+    }
+  }
+  sheet.style.minHeight = prev;
+}
 function bdmSheetBg(sheet) {
   var bg = '#ffffff';
   try {
@@ -789,7 +848,7 @@ function bdmCaptureImage(sheet, format) {
     var i = 0;
     (function attempt() {
       window.html2canvas(sheet, { scale: ladder[i], useCORS: true, backgroundColor: bg }).then(function (canvas) {
-        bdmSaveCanvas(canvas, format);
+        bdmSaveCanvas(bdmFitToA4(canvas, isJpg ? bg : bdmSheetBg(sheet)), format);
         bdmStatus(isJpg ? 'JPG downloaded - ready to share on WhatsApp.' : 'PNG downloaded - ready to share on WhatsApp.');
       }).catch(function () {
         i++;
@@ -995,6 +1054,7 @@ function bdmInit() {
     if (emptyForm || typeof window.html2canvas === 'undefined') { textShare(); return; }
     bdmStatus('Preparing your biodata image for sharing\u2026');
     window.html2canvas(sheet, { scale: bdmPickScale(sheet.offsetWidth, sheet.offsetHeight, 2), useCORS: true, backgroundColor: null }).then(function (canvas) {
+      canvas = bdmFitToA4(canvas, '#ffffff');
       if (!canvas.toBlob) { textShare(); return; }
       canvas.toBlob(function (blob) {
         if (!blob) { textShare(); return; }
